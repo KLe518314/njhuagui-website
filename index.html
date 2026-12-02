@@ -4,30 +4,124 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>南京华桂新能源科技有限公司 — Nanjing Huagui New Energy Technology Co., Ltd.</title>
-<meta name="description" content="南京华桂新能源科技有限公司 — 新能源科技。Nanjing Huagui New Energy Technology Co., Ltd.">
+<meta name="description" content="南京华桂新能源科技有限公司 — 新能源科技与 CNC 精密机加工。Nanjing Huagui New Energy Technology Co., Ltd. — New Energy Technology × Precision Machining.">
 <style>
-  body { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 860px; margin: 0 auto; padding: 2rem 1.2rem; color: #1a1a1a; line-height: 1.7; }
-  header { border-bottom: 3px solid #0b5fff; padding-bottom: 1rem; }
-  h1 { font-size: 1.6rem; margin: 0 0 .3rem; }
-  h2 { font-size: 1.2rem; margin-top: 2rem; border-left: 4px solid #0b5fff; padding-left: .6rem; }
-  .en { color: #555; font-size: .92rem; }
-  .facts { background: #f6f8fb; border-radius: 8px; padding: 1rem 1.2rem; }
-  .facts dt { font-weight: 600; } .facts dd { margin: 0 0 .4rem; }
-  footer { margin-top: 3rem; border-top: 1px solid #ddd; padding-top: 1rem; color: #777; font-size: .85rem; }
-  a { color: #0b5fff; }
+  :root {
+    --bg: #0a0f1a;
+    --bg-soft: #0e1626;
+    --panel: #111c30;
+    --panel-2: #152238;
+    --line: #1f2f4d;
+    --text: #e8eef7;
+    --muted: #9aa8c0;
+    --accent: #38bdf8;
+    --accent-2: #2f7bff;
+    --accent-soft: rgba(56, 189, 248, .12);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.2rem; }
+  .en { color: var(--muted); font-size: .92rem; }
+
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(10, 15, 26, .88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 1.4rem; height: 60px; }
+  .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: .02em; color: var(--text); white-space: nowrap; }
+  .brand span { color: var(--accent); }
+  nav .links { margin-left: auto; display: flex; gap: 1.2rem; font-size: .95rem; }
+  nav .links a { color: var(--muted); }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+
+  /* Hero */
+  header.hero { padding: 4.5rem 0 3.5rem; background: radial-gradient(700px 320px at 20% -10%, rgba(47, 123, 255, .35), transparent 60%), radial-gradient(600px 300px at 85% 0%, rgba(56, 189, 248, .22), transparent 60%); border-bottom: 1px solid var(--line); }
+  .eyebrow { color: var(--accent); font-size: .9rem; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 .8rem; }
+  h1 { font-size: 2.4rem; line-height: 1.25; margin: 0 0 .6rem; }
+  h1 .grad { background: linear-gradient(90deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 1.1rem; color: var(--muted); max-width: 720px; margin: 0 0 1.6rem; }
+  .cta { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: .65rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: .95rem; }
+  .btn:hover { text-decoration: none; }
+  .btn-primary { background: linear-gradient(90deg, var(--accent-2), var(--accent)); color: #04121f; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.6rem; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; }
+  .stat b { display: block; font-size: 1.35rem; color: var(--accent); line-height: 1.3; }
+  .stat span { font-size: .88rem; color: var(--muted); }
+
+  /* Sections */
+  section { padding: 3rem 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 1.45rem; margin: 0 0 .4rem; }
+  h2::before { content: ""; display: inline-block; width: .35rem; height: 1.1rem; background: linear-gradient(var(--accent-2), var(--accent)); border-radius: 2px; margin-right: .6rem; vertical-align: -0.15rem; }
+  .sec-sub { color: var(--muted); margin: 0 0 1.8rem; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem 1.4rem; }
+  .card:hover { border-color: var(--accent-2); }
+  .card h3 { margin: 0 0 .4rem; font-size: 1.08rem; }
+  .card h3 .tag { float: right; font-size: .75rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: .15rem .6rem; }
+  .card p { margin: 0 0 .5rem; color: var(--muted); font-size: .96rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* Facts */
+  .facts { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.4rem; margin: 0; }
+  .facts dt { font-weight: 600; color: var(--text); }
+  .facts dd { margin: 0 0 .7rem; color: var(--muted); }
+  .facts dd:last-child { margin-bottom: 0; }
+
+  .note { font-size: .88rem; color: var(--muted); margin-top: 1.2rem; }
+  footer { padding: 2rem 0 2.5rem; color: var(--muted); font-size: .88rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+  @media (max-width: 720px) {
+    h1 { font-size: 1.8rem; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    nav .links { gap: .8rem; font-size: .88rem; }
+    .brand { font-size: .95rem; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>南京华桂新能源科技有限公司</h1>
-  <p class="en">Nanjing Huagui New Energy Technology Co., Ltd.</p>
-  <p>新能源科技 · New Energy Technology</p>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">华桂新能源 <span>HUAGUI</span></a>
+    <div class="links">
+      <a href="#about">关于</a>
+      <a href="#services">服务</a>
+      <a href="#products">产品</a>
+      <a href="#cases">案例</a>
+      <a href="#contact">联系</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Nanjing Huagui New Energy Technology Co., Ltd. · Est. 2018</p>
+    <h1>新能源科技 <span class="grad">×</span> 精密机加工</h1>
+    <p class="en">New Energy Technology × Precision Machining</p>
+    <p class="lead">我们是一家以技术研发与精密制造为核心的科技公司：新能源科技服务与 CNC 精密机加工并行，覆盖打样验证到百万件级批量生产。</p>
+    <p class="en">We are a technology company built on R&amp;D and precision manufacturing — new-energy technology services alongside CNC precision machining, from prototyping to million-piece annual volumes.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#services">查看服务</a>
+      <a class="btn btn-ghost" href="#contact">联系我们</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>2018</b><span>公司成立 / Founded</span></div>
+      <div class="stat"><b>Ø0.02–0.05</b><span>同轴度 / Coaxiality</span></div>
+      <div class="stat"><b>Ra 0.3–0.4</b><span>表面粗糙度 / Surface roughness</span></div>
+      <div class="stat"><b>年百万件级</b><span>批量能力 / Annual volume</span></div>
+    </div>
+  </div>
 </header>
 
-<section>
+<div class="wrap">
+
+<section id="about">
   <h2>关于我们 / About</h2>
-  <p>南京华桂新能源科技有限公司是一家新能源科技公司，成立于 2018 年，位于南京市江北新区。</p>
-  <p class="en">Nanjing Huagui New Energy Technology Co., Ltd. is a new-energy technology company founded in 2018, based in Jiangbei New Area, Nanjing, China.</p>
+  <p class="sec-sub">南京华桂新能源科技有限公司成立于 2018 年，位于南京市江北新区，是一家有限责任公司（自然人独资）。</p>
+  <p class="en">Nanjing Huagui New Energy Technology Co., Ltd. was founded in 2018 in Jiangbei New Area, Nanjing, China.</p>
   <dl class="facts">
     <dt>统一社会信用代码 / Unified Social Credit Code</dt>
     <dd>91320191MA1W43Y554</dd>
@@ -45,16 +139,38 @@
   </dl>
 </section>
 
-<section>
-  <h2>业务 / What We Do</h2>
-  <p>新能源科技领域的技术研发与服务；同时提供 CNC 精密机加工服务，详见“精密机加工”一节。</p>
-  <p class="en">Technology research and services in new energy; we also provide CNC precision machining services (see the "Precision Machining" section below).</p>
+<section id="services">
+  <h2>服务 / Services</h2>
+  <p class="sec-sub">从打样验证到批量交付，覆盖机加工全流程；同时提供新能源科技领域的技术研发与服务。</p>
+  <p class="en">From prototyping to volume delivery across the full machining workflow — plus technology R&amp;D and services in new energy.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>CNC 精密加工</h3>
+      <p>车铣复合一次装夹、线切割、磨床加工，热处理外发全包。</p>
+      <p class="en">CNC precision machining: mill-turn in a single setup, wire EDM, precision grinding, heat treatment outsourced all-inclusive.</p>
+    </div>
+    <div class="card">
+      <h3>来料加工</h3>
+      <p>客户供料，按图加工；工序与外发项可按需求全包。</p>
+      <p class="en">Customer-supplied material: machining to your drawings, with process steps and outsourced operations covered as needed.</p>
+    </div>
+    <div class="card">
+      <h3>批量生产</h3>
+      <p>从小批量到年百万件级，过程能力管控，稳定交付。</p>
+      <p class="en">Mass production: from small batches to million-piece annual volumes, with process capability control and stable delivery.</p>
+    </div>
+    <div class="card">
+      <h3>打样</h3>
+      <p>快速打样验证，工艺与图纸问题前置沟通，降低量产风险。</p>
+      <p class="en">Prototyping: fast sampling to validate design and process, surfacing drawing and process issues before volume.</p>
+    </div>
+  </div>
 </section>
 
-<section>
+<section id="machining">
   <h2>精密机加工 / Precision Machining</h2>
-  <p>我们提供 CNC 精密机加工服务，涵盖车铣复合、线切割与磨床加工，热处理外发全包；来料加工与包工包料均可承接，支持打样到批量生产。</p>
-  <p class="en">We provide CNC precision machining services, including mill-turn machining, wire EDM and precision grinding, with heat treatment arranged through qualified partners. We accept both customer-supplied material and full material-plus-machining orders, from prototyping to mass production.</p>
+  <p class="sec-sub">机加工能力的详细说明：设备、材料、精度与合作方式。</p>
+  <p class="en">Our machining capabilities in detail: equipment, materials, precision and engagement models.</p>
   <dl class="facts">
     <dt>加工能力 / Capabilities</dt>
     <dd>车铣复合一次装夹、线切割、磨床；热处理外发全包<br>
@@ -74,21 +190,68 @@
   </dl>
 </section>
 
-<section>
+<section id="products">
+  <h2>产品 / Products</h2>
+  <p class="sec-sub">加工件展示：以下为通用产品类别，具体规格按图纸定制。</p>
+  <p class="en">Machined parts showcase. The categories below are generic; all specifications are built to customer drawings.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>接头类 <span class="tag">Fittings</span></h3>
+      <p>精密接头与管接头，不锈钢材质，内外螺纹与密封面精密加工。</p>
+      <p class="en">Precision and pipe fittings in stainless steel, with precision internal and external threads and sealing faces.</p>
+    </div>
+    <div class="card">
+      <h3>阀体类 <span class="tag">Valve Bodies</span></h3>
+      <p>阀体类零件，流道与配合面加工，满足密封与装配要求。</p>
+      <p class="en">Valve-body components with flow passages and mating faces machined to sealing and assembly requirements.</p>
+    </div>
+    <div class="card">
+      <h3>结构件 <span class="tag">Structural Parts</span></h3>
+      <p>设备结构件，铣削、孔系与平面加工，批量一致性好。</p>
+      <p class="en">Equipment structural parts: milling, hole patterns and flat surfaces with strong batch consistency.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <h2>案例 / Cases</h2>
+  <p class="sec-sub">以下案例均为通用描述，不涉及客户信息。</p>
+  <p class="en">The cases below are described generically; no customer information is included.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>精密不锈钢接头批量生产 <span class="tag">年百万件级</span></h3>
+      <p>不锈钢精密接头从打样到批量爬坡，车铣复合专线生产，过程能力 CPK ≥ 1.33，全程尺寸与表面质量受控。</p>
+      <p class="en">Precision stainless-steel fittings at million-piece annual volume: from sampling to ramp-up on dedicated mill-turn lines, CPK ≥ 1.33, with dimensions and surface quality controlled throughout.</p>
+    </div>
+    <div class="card">
+      <h3>AI 运维助手内部落地 <span class="tag">AI Ops</span></h3>
+      <p>自研 AI 运维助手管理内部运维：工单自动分诊、故障按 runbook 自愈、云上花费异常盯梢。</p>
+      <p class="en">Our in-house AI Ops Copilot runs internal operations: automated incident triage, runbook-based self-healing, and cloud-spend anomaly detection.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ops">
   <h2>运维实践 / How We Run Operations</h2>
   <p>我们用 AI 运维助手（AI Ops Copilot）管理自己的内部运维：工单自动分诊、故障按 runbook 自愈、云上花费异常盯梢。做法和代码见我们的开源实践：基于 Amazon Bedrock、Bedrock AgentCore 与 Strands Agents 构建。</p>
   <p class="en">We run our own internal operations with an AI Ops Copilot: automated incident triage, runbook-based self-healing, and cloud-spend anomaly detection — built on Amazon Bedrock, Bedrock AgentCore, and Strands Agents. This page describes our internal practice; we do not currently offer managed services to external customers.</p>
 </section>
 
-<section>
+<section id="contact">
   <h2>联系 / Contact</h2>
   <p>地址：南京市江北新区长芦街道利民路 11 号 A 幢 403 室</p>
-  <p>邮箱：info@njhuagui.cn</p>
-  <p class="en">Email: info@njhuagui.cn</p>
+  <p>邮箱：<a href="mailto:info@njhuagui.cn">info@njhuagui.cn</a></p>
+  <p class="en">Email: <a href="mailto:info@njhuagui.cn">info@njhuagui.cn</a></p>
 </section>
 
+</div>
+
 <footer>
-  <p>© 2026 南京华桂新能源科技有限公司 · Nanjing Huagui New Energy Technology Co., Ltd.</p>
+  <div class="wrap">
+    <span>© 2026 南京华桂新能源科技有限公司 · Nanjing Huagui New Energy Technology Co., Ltd.</span>
+    <span>新能源科技 × 精密机加工</span>
+  </div>
 </footer>
+
 </body>
 </html>
