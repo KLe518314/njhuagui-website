@@ -1,0 +1,1815 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一人OPC管理平台演示（脱敏） - 艺人 OPC 管理平台</title>
+<style>
+:root{
+  --bg:#0d1016; --panel:#151922; --panel2:#1b2029; --line:#252b37;
+  --txt:#e9edf3; --dim:#98a2b3; --dim2:#6b7688;
+  --blue:#4c8dff; --green:#2fbf71; --amber:#f5a524; --red:#f05252; --violet:#8b5cf6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--blue);text-decoration:none}
+button,select,input,textarea{font-family:inherit}
+.wrap{display:flex;min-height:100vh}
+aside{width:212px;flex:0 0 212px;background:var(--panel);border-right:1px solid var(--line);padding:16px 10px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-weight:700;font-size:15px;padding:4px 10px 2px;letter-spacing:.3px}
+.brand span{display:block;font-weight:400;font-size:11px;color:var(--dim2);margin-top:3px}
+.nav{margin-top:14px}
+.nav a{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:9px;color:var(--dim);font-size:14px;min-height:40px}
+.nav a b{width:20px;text-align:center;font-weight:400;font-size:13px;color:var(--dim2)}
+.nav a.on{background:#20293a;color:#fff}
+.nav a.on b{color:var(--blue)}
+main{flex:1;min-width:0;padding:20px 22px 90px}
+header.top{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+h1{font-size:19px;margin:0}
+.sub{font-size:12px;color:var(--dim2)}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 8px;font-size:14px;color:var(--dim);font-weight:600}
+.kpi{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.kpi small{font-size:12px;font-weight:400;color:var(--dim2);margin-left:4px}
+.muted{color:var(--dim)}
+.dim2{color:var(--dim2)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font-size:13px;cursor:pointer;min-height:34px}
+.chip.on{background:#22304a;border-color:#33507f;color:#dbe7ff}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.t-ok{color:#7ee2a8;border-color:#1f513a;background:#10241a}
+.t-warn{color:#ffcd7a;border-color:#5a4415;background:#251c08}
+.t-bad{color:#ff9a9a;border-color:#5c2020;background:#26100f}
+.t-blue{color:#9dc0ff;border-color:#28406d;background:#111a2b}
+.t-gray{color:#9aa4b2;border-color:#2b3240;background:#171b23}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:9px}
+.item .h{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.item .n{font-size:14.5px;font-weight:600;line-height:1.4;word-break:break-word}
+.item .meta{font-size:12.5px;color:var(--dim);margin-top:5px;word-break:break-word}
+.item .nx{font-size:12.5px;color:#c8d2e0;margin-top:6px;padding-top:6px;border-top:1px dashed #232935}
+.rowline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #2c3648;background:#1d2431;color:#dce4f0;font-size:13.5px;cursor:pointer}
+.btn.p{background:#2b5fd9;border-color:#3b73ef;color:#fff;font-weight:600}
+.btn.s{padding:0 10px;min-height:36px;font-size:12.5px}
+.btn.d{background:#2a1717;border-color:#5c2020;color:#ffb4b4}
+input,select,textarea{background:#0f1319;border:1px solid #2a3242;color:var(--txt);border-radius:9px;padding:10px;font-size:14px;width:100%;min-height:44px}
+textarea{min-height:96px;line-height:1.5}
+label small{display:block;font-size:11.5px;color:var(--dim2);margin:0 0 4px}
+.sec{margin:22px 0 10px;font-size:14px;font-weight:600;color:#cfd8e6}
+.banner{border:1px solid #5a4415;background:#221a08;color:#ffd79a;border-radius:12px;padding:11px 13px;font-size:13px;margin-bottom:14px;line-height:1.6}
+.banner b{color:#ffe0ab}
+.empty{text-align:center;color:var(--dim2);font-size:13px;padding:26px 12px;border:1px dashed #2a3140;border-radius:12px}
+.bnav{display:none}
+.sheet{display:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#1f2735;border:1px solid #354052;color:#e6ecf5;padding:10px 16px;border-radius:999px;font-size:13px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stat div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--dim)}
+.stat b{color:#fff;font-size:15px}
+.bar{height:6px;background:#202632;border-radius:99px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3b73ef,#8b5cf6)}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  aside{display:none}
+  main{padding:14px 12px 96px}
+  .g4,.g3,.g2{grid-template-columns:1fr}
+  .kpi{font-size:23px}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:#11151d;border-top:1px solid var(--line);z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+  .bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:11px;color:var(--dim2)}
+  .bnav a i{font-size:17px;font-style:normal}
+  .bnav a.on{color:#fff}
+  .bnav a.on i{color:var(--blue)}
+  .sheet{position:fixed;inset:0;background:rgba(8,10,14,.96);z-index:60;display:none;padding:22px 16px;overflow-y:auto}
+  .sheet.on{display:block}
+  .sheet .grid{grid-template-columns:repeat(2,1fr)}
+  .sheet a{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--txt);font-size:14px}
+  .item{padding:11px 12px}
+  select.psel{min-height:44px!important;font-size:16px!important}
+  .btn.s{min-height:44px;padding:0 13px;font-size:13px}
+  .chip{min-height:44px;display:inline-flex;align-items:center}
+  select,input,textarea{font-size:16px}
+  select{min-height:44px}
+  .card,.item,.banner{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+  code{overflow-wrap:anywhere;word-break:break-all}
+}
+/* ================= 家宽优选（Muse-UR 风格 · 浅薰衣草灰） ================= */
+.jku{--k-bg:#efedf7;--k-surface:#ffffff;--k-surface2:#faf9fd;--k-line:#e7e4f0;--k-line2:#d7d2e6;
+  --k-tx:#191527;--k-tx2:#57516d;--k-tx3:#837d97;
+  --k-ac:#6d5ae6;--k-ac2:#5a46d6;--k-ac-soft:rgba(109,90,230,.10);--k-ac-line:rgba(109,90,230,.30);--k-ring:rgba(109,90,230,.18);
+  --k-ok:#0d9b63;--k-ok-bg:#e9faf1;--k-ok-line:#a5ebc7;
+  --k-warn:#c27a08;--k-warn-bg:#fff7e6;--k-warn-line:#f5dea0;
+  --k-bad:#d5304c;--k-bad-bg:#ffeff2;--k-bad-line:#f8c5cd;
+  --k-mono:"JetBrains Mono","Cascadia Mono","Cascadia Code",Consolas,ui-monospace,SFMono-Regular,Menlo,monospace;
+  --k-sh1:0 1px 2px rgba(25,21,39,.04);--k-sh2:0 10px 26px rgba(25,21,39,.09);
+  background:var(--k-bg);color:var(--k-tx);border-radius:20px;padding:14px 14px 18px;
+  font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.jku *{box-sizing:border-box}
+.jku .k-card{background:var(--k-surface);border:1px solid var(--k-line);border-radius:18px;box-shadow:var(--k-sh1)}
+.jku .k-h{margin:0 0 10px;font-size:13.5px;font-weight:700;color:var(--k-tx);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.jku .k-h .k-sub{font-weight:400;font-size:11.5px;color:var(--k-tx3)}
+.jku .k-body{padding:14px 16px}
+/* 状态条 */
+.jku .k-stat{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 14px;border-radius:16px;background:var(--k-surface);border:1px solid var(--k-line);box-shadow:var(--k-sh1);margin-bottom:12px}
+.jku .k-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:650;background:var(--k-bg);color:var(--k-tx2);border:1px solid var(--k-line);white-space:nowrap}
+.jku .k-pill i{width:7px;height:7px;border-radius:50%;background:var(--k-tx3);flex:none}
+.jku .k-pill.off{background:var(--k-bad-bg);color:var(--k-bad);border-color:var(--k-bad-line)}
+.jku .k-pill.off i{background:var(--k-bad)}
+.jku .k-pill.on{background:var(--k-ok-bg);color:var(--k-ok);border-color:var(--k-ok-line)}
+.jku .k-pill.on i{background:var(--k-ok)}
+.jku .k-pill.wait{background:var(--k-warn-bg);color:var(--k-warn);border-color:var(--k-warn-line)}
+.jku .k-pill.wait i{background:var(--k-warn)}
+.jku .k-spacer{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+/* 按钮 */
+.jku .k-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 15px;border-radius:12px;
+  border:1px solid var(--k-line2);background:var(--k-surface);color:var(--k-tx);font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s}
+.jku .k-btn:hover{background:var(--k-surface2);border-color:var(--k-line2)}
+.jku .k-btn.p{border-color:transparent;background:var(--k-ac);color:#fff;box-shadow:0 1px 2px rgba(109,90,230,.28)}
+.jku .k-btn.p:hover{background:var(--k-ac2)}
+.jku .k-btn.s{min-height:44px;padding:0 12px;font-size:12.5px;border-radius:10px}
+.jku .k-btn:disabled{opacity:.45;cursor:not-allowed}
+.jku .k-btn.copied{color:var(--k-ok);border-color:var(--k-ok-line);background:var(--k-ok-bg)}
+/* 输入 */
+.jku .k-inp{width:100%;min-height:44px;padding:9px 11px;border-radius:10px;border:1px solid var(--k-line2);background:var(--k-surface);
+  color:var(--k-tx);font-size:13.5px;font-family:inherit;outline:none;transition:.15s}
+.jku .k-inp:focus{border-color:var(--k-ac);box-shadow:0 0 0 3px var(--k-ring)}
+.jku .k-f{display:block;font-size:11.5px;color:var(--k-tx3);margin:0 0 4px;font-weight:600}
+.jku .k-fld{margin-bottom:11px;min-width:0}
+.jku .k-row{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.jku .k-row.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jku .k-hint{font-size:11.5px;color:var(--k-tx3);margin-top:6px;line-height:1.5}
+/* 编号折叠区 */
+.jku .k-sec{background:var(--k-surface);border:1px solid var(--k-line);border-radius:16px;margin-bottom:10px;box-shadow:var(--k-sh1);overflow:hidden;transition:border-color .15s}
+.jku .k-sec:hover{border-color:var(--k-line2)}
+.jku .k-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:52px;cursor:pointer;user-select:none}
+.jku .k-hd:hover{background:var(--k-surface2)}
+.jku .k-num{width:26px;height:26px;flex:none;border-radius:8px;background:var(--k-ac-soft);color:var(--k-ac);font:700 11.5px/1 var(--k-mono);display:grid;place-items:center;letter-spacing:.02em}
+.jku .k-title{font-size:14px;font-weight:650;min-width:0}
+.jku .k-sum{margin-left:auto;font-size:11.5px;color:var(--k-tx3);background:var(--k-surface2);border:1px solid var(--k-line);border-radius:7px;padding:3px 8px;max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jku .k-chev{width:16px;height:16px;flex:none;color:var(--k-tx3);transition:transform .18s ease;display:grid;place-items:center;font-size:11px}
+.jku .k-sec.col .k-chev{transform:rotate(-90deg)}
+.jku .k-bd{padding:2px 14px 14px;border-top:1px solid var(--k-line)}
+.jku .k-sec.col .k-bd{display:none}
+/* chips */
+.jku .k-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.jku .k-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;
+  background:var(--k-ac-soft);color:var(--k-ac);border:1px solid var(--k-ac-line);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.jku .k-chip.gray{background:var(--k-bg);color:var(--k-tx3);border-color:var(--k-line)}
+.jku .k-chip b{font-weight:700}
+/* 结果卡 */
+.jku .k-res{background:var(--k-surface);border:1px solid var(--k-line);border-radius:18px;box-shadow:var(--k-sh1);padding:16px 18px 14px;margin-bottom:12px;max-width:100%;overflow:hidden}
+.jku .k-ipline{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:thin}
+.jku .k-ip{font:800 27px/1.12 var(--k-mono);letter-spacing:-.02em;color:var(--k-tx);white-space:nowrap;flex:none}
+.jku .k-port{font:700 15px/1 var(--k-mono);color:var(--k-tx2);padding:4px 7px;border-radius:6px;background:var(--k-bg);border:1px solid var(--k-line);white-space:nowrap;flex:none}
+.jku .k-cc{font:700 10.5px/1 var(--k-mono);padding:4px 6px;border-radius:5px;background:var(--k-tx);color:#fff;letter-spacing:.04em;flex:none}
+.jku .k-where{font-size:13.5px;color:var(--k-tx2);margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.jku .k-score{display:inline-flex;align-items:baseline;gap:5px;padding:6px 12px;border-radius:11px;background:var(--k-ok-bg);color:var(--k-ok);flex:none}
+.jku .k-score b{font-size:26px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.jku .k-score span{font-size:12px;font-weight:700}
+.jku .k-barwrap{margin-top:12px}
+.jku .k-bar{position:relative;height:9px;border-radius:99px;background:linear-gradient(90deg,#d5304c 0%,#e07a2a 28%,#e3b708 50%,#8fc93a 72%,#0d9b63 100%)}
+.jku .k-mark{position:absolute;top:-5px;width:4px;height:19px;margin-left:-2px;border-radius:2px;background:var(--k-tx);box-shadow:0 0 0 2px var(--k-surface)}
+.jku .k-bartk{display:flex;justify-content:space-between;margin-top:6px;font-size:10.5px;color:var(--k-tx3);font-variant-numeric:tabular-nums}
+.jku .k-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--k-ok-bg);color:var(--k-ok);border:1px solid var(--k-ok-line)}
+.jku .k-badge.warn{background:var(--k-warn-bg);color:var(--k-warn);border-color:var(--k-warn-line)}
+.jku .k-badge.bad{background:var(--k-bad-bg);color:var(--k-bad);border-color:var(--k-bad-line)}
+.jku .k-badge.gray{background:var(--k-bg);color:var(--k-tx3);border-color:var(--k-line)}
+/* 空态 */
+.jku .k-empty{padding:22px 14px;text-align:center;border:1px dashed var(--k-line2);border-radius:16px;background:var(--k-surface);color:var(--k-tx2);font-size:13px;line-height:1.7}
+.jku .k-empty b{color:var(--k-bad);font-weight:700}
+.jku .k-empty .k-mini{font-size:11.5px;color:var(--k-tx3);margin-top:6px}
+/* 样式预览 */
+.jku .k-demo{border:2px dashed var(--k-ac-line);background:repeating-linear-gradient(135deg,#fbfaff,#fbfaff 10px,#f6f4fe 10px,#f6f4fe 20px)}
+.jku .k-demo .k-res{border-color:var(--k-ac-line);box-shadow:none;background:rgba(255,255,255,.9)}
+.jku .k-demoflag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--k-tx);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em}
+/* 日志 */
+.jku .k-logs{margin-top:12px;background:var(--k-surface);border:1px solid var(--k-line);border-radius:16px;overflow:hidden;box-shadow:var(--k-sh1)}
+.jku .k-logh{display:flex;align-items:center;gap:8px;padding:10px 13px;border-bottom:1px solid var(--k-line);font-size:12.5px;font-weight:650;color:var(--k-tx2);flex-wrap:wrap;min-height:44px}
+.jku .k-logc{display:flex;flex-direction:column;height:200px;overflow-y:auto;background:var(--k-surface2);font:12px/1.62 var(--k-mono);padding:8px 0}
+.jku .k-logs.col .k-logc{display:none}
+.jku .k-logline{display:flex;gap:9px;padding:1px 13px;word-break:break-word;overflow-wrap:anywhere}
+.jku .k-tm{color:var(--k-tx3);flex:none;font-variant-numeric:tabular-nums}
+.jku .k-msg{color:var(--k-tx2);min-width:0}
+.jku .k-logline.ok .k-msg{color:var(--k-ok)}
+.jku .k-logline.warn .k-msg{color:var(--k-warn)}
+.jku .k-logline.err .k-msg{color:var(--k-bad)}
+.jku .k-logline.info .k-msg{color:var(--k-tx2)}
+.jku .k-logempty{color:var(--k-tx3);padding:2px 13px;font-size:11.5px}
+/* 我的代理 */
+.jku .k-px{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--k-line);border-radius:13px;background:var(--k-surface);margin-bottom:8px;flex-wrap:wrap;max-width:100%}
+.jku .k-px .k-pxmain{min-width:0;flex:1 1 190px}
+.jku .k-px .k-pxip{font:700 15px/1.25 var(--k-mono);color:var(--k-tx);word-break:break-all}
+.jku .k-px .k-pxmeta{font-size:11.5px;color:var(--k-tx3);margin-top:3px;word-break:break-word}
+.jku .k-px .k-pxact{display:flex;gap:6px;flex-wrap:wrap}
+/* 设置弹窗 */
+.jku .k-modal{display:none;position:fixed;inset:0;z-index:80;background:rgba(20,16,34,.42);backdrop-filter:blur(2px);padding:16px;align-items:center;justify-content:center}
+.jku .k-modal.on{display:flex}
+.jku .k-sheet{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:var(--k-surface);border-radius:22px;box-shadow:0 24px 60px rgba(20,16,34,.32);padding:18px 18px 16px;border:1px solid var(--k-line)}
+.jku .k-sheet h3{margin:0 0 4px;font-size:16px;font-weight:750;color:var(--k-tx)}
+.jku .k-sheet .k-sh{font-size:11.5px;color:var(--k-tx3);margin-bottom:14px;line-height:1.55}
+.jku .k-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.jku .k-acts .k-btn{flex:1 1 auto}
+@media (max-width:760px){
+  .jku{padding:11px 11px 16px;border-radius:16px}
+  .jku .k-row,.jku .k-row.r3{grid-template-columns:1fr}
+  .jku .k-body{padding:12px 12px}
+  .jku .k-ip{font-size:21px}
+  .jku .k-res{padding:13px 13px 12px}
+  .jku .k-sum{max-width:38%}
+  .jku .k-hd{padding:11px 12px}
+  .jku .k-chip{min-height:32px}
+  .jku .k-logc{height:180px}
+}
+
+/* 编辑 / 删除 通用弹层 */
+.esk{position:fixed;inset:0;z-index:95;background:rgba(6,8,12,.7);display:none;align-items:flex-end;justify-content:center}
+.esk.on{display:flex}
+.esheet{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:#171a21;border:1px solid #262b36;border-radius:16px 16px 0 0;padding:16px 16px 20px}
+.esheet h3{margin:0 0 12px;font-size:16px;font-weight:700}
+.esheet small{display:block;color:#8b93a3;font-size:12px;margin-bottom:4px}
+.esheet label{display:block;margin-bottom:10px}
+.esheet p{color:#9aa3b2;font-size:14px;line-height:1.6;margin:0}
+@media(min-width:761px){.esk{align-items:center;padding:20px}.esheet{border-radius:16px}}
+.arow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 0;border-top:1px dashed #232a36}
+.afile{font-size:12.5px;color:#9aa3b2;flex:1 1 100%;overflow-wrap:anywhere}
+.k-secret{-webkit-text-security:disc;text-security:disc}
+/* 只读查看模式：写操作按钮对查看者隐藏（服务端另有 403 硬拦） */
+body.ro [data-edit],body.ro [data-del],body.ro .btn.d{display:none!important}
+.nav a.lo{color:#8b93a3;font-size:12.5px;margin-top:14px;padding-top:12px;border-top:1px solid #1d232e}
+</style>
+<style>.apc-err{display:none;margin-top:6px;font-size:12px;line-height:1.5;color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:8px;padding:6px 8px;word-break:break-word;}</style>
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <div class="brand">艺人 OPC 管理平台<span>一人公司管理后台</span></div>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+  <main>
+    <header class="top">
+      <h1 id="vtitle">总览</h1>
+      <div class="sub" id="vsub"></div>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+<nav class="bnav" id="bnav"></nav>
+<div class="sheet" id="sheet"><div class="rowline" style="justify-content:space-between;margin-bottom:14px">
+  <b>全部模块</b><button class="btn s" onclick="toggleSheet(false)">关闭</button></div>
+  <div class="grid" id="sheetnav"></div></div>
+<div class="esk" id="emask"><div class="esheet">
+  <h3 id="emtitle">编辑</h3><div id="emfields"></div>
+  <div class="rowline" style="margin-top:14px"><button class="btn p" data-act="em-save">保存</button><button class="btn" data-act="em-close">取消</button></div>
+</div></div>
+<div class="esk" id="dmask"><div class="esheet">
+  <h3>确认删除</h3><p id="dmtext"></p>
+  <div class="rowline" style="margin-top:14px"><button class="btn d" data-act="dm-yes">确认删除</button><button class="btn" data-act="dm-no">先不删</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){var STATE={"ok": true, "state": {"meta": {"updated": "2026-01-01", "note": "演示示例数据，均为虚构"}, "projects": [{"id": 1, "name": "艺人小A 新歌发布排期", "status": "进行中", "due": "2027-02-01", "next": "确认录音棚档期与宣发物料", "src": "示例"}, {"id": 2, "name": "品牌代言合同跟进", "status": "等待", "due": "2027-01-20", "next": "等品牌方回签后安排拍摄", "src": "示例"}, {"id": 3, "name": "短视频账号周更计划", "status": "待办", "due": "", "next": "本周拍 3 条存货", "src": "示例"}, {"id": 4, "name": "线下见面会场地确认", "status": "卡住", "due": "2027-03-15", "next": "场地档期冲突，找备选场馆", "src": "示例"}], "queue": [{"id": 1, "who": "示例助理", "task": "整理本月通告表", "state": "进行中", "blocker": "", "tool": "", "verify": "", "date": "2026-01-01", "evidence": "", "origin": "示例"}, {"id": 2, "who": "示例剪辑", "task": "剪辑花絮视频 v2", "state": "已完成", "blocker": "", "tool": "", "verify": "已解决", "date": "2026-01-01", "evidence": "", "origin": "示例"}], "tools": [{"id": 1, "name": "示例 AI 写作工具", "status": "能派活", "note": "示例", "vps2": true, "quota": "示例额度"}, {"id": 2, "name": "示例 AI 生图工具", "status": "能派活", "note": "示例", "vps2": false, "quota": "示例额度"}, {"id": 3, "name": "示例 AI 视频工具", "status": "待配", "note": "示例：待配置", "vps2": false, "quota": ""}], "accounts": [{"id": 1, "site": "抖音", "identifier": "示例艺人账号", "custody": "本人", "status": "可用", "login": "https://creator.douyin.com/", "source": "示例", "note": "示例账号"}, {"id": 2, "site": "小红书", "identifier": "示例艺人账号", "custody": "本人", "status": "可用", "login": "https://creator.xiaohongshu.com/", "source": "示例", "note": "示例账号"}], "accountLinks": [], "stores": [{"id": 1, "name": "艺人周边小店", "status": "运行中", "note": "示例店铺"}, {"id": 2, "name": "闲鱼闲置店", "status": "运行中", "note": "示例店铺"}], "finance": [{"id": 1, "kind": "已到账", "name": "商演尾款", "amount": 10000, "status": "已到账", "date": "2026-01-01", "note": "示例"}, {"id": 2, "kind": "待到账", "name": "代言首款", "amount": 50000, "status": "待结果", "date": "", "note": "示例"}], "devices": [{"id": 1, "name": "云服务器", "status": "运行中", "evidence": "示例", "expires": "2027-01-01", "note": "示例"}, {"id": 2, "name": "工作电脑", "status": "可用", "evidence": "示例", "expires": "", "note": "示例"}], "quotas": [{"id": 1, "name": "AI 平台免费额度", "status": "可用", "quota": "示例 100万 tokens", "expires_at": "2026-12-31", "note": "示例"}], "mailboxes": [{"id": 1, "name": "示例邮箱", "addr": "demo@example.com", "url": "https://mail.example.com/", "status": "可用"}], "files": [{"id": 1, "name": "示例文件入口", "url": "https://example.com/", "status": "可用"}], "rules": [{"id": 1, "title": "示例规则", "body": "花钱先确认；账号密码不外传。（示例，可改）", "src": "示例"}], "gates": [], "products": [{"id": 1, "title": "签名海报", "platform": "示例小店", "price": 99, "cost": 20, "status": "已上架", "stock": 50, "note": "示例"}], "orders": [{"id": 1, "title": "周边订单", "platform": "示例小店", "amount": 99, "status": "已完成", "note": "示例"}], "comments": [], "proxies": [], "emailLedger": [], "archive": {"themes": ["示例"], "items": [{"id": 1, "slug": "demo-note", "group": "示例", "title": "归档条目", "caliber": "示例归档，可增删", "note": "", "kind": "note", "assets": [], "assetCount": 0, "htmlChars": 0}]}}};var CATALOG={"ok": true, "count": 85, "items": [{"id": "xhs_creator", "group": "内容与种草", "name": "小红书创作服务平台", "page": "发布笔记页", "url": "https://creator.xiaohongshu.com/publish/publish", "note": "需登录；发布/笔记管理都在这里"}, {"id": "xhs_notes", "group": "内容与种草", "name": "小红书创作服务平台", "page": "笔记管理", "url": "https://creator.xiaohongshu.com/new/note-manager", "note": "需登录"}, {"id": "xhs_pgy", "group": "内容与种草", "name": "小红书蒲公英", "page": "合作笔记广场", "url": "https://pgy.xiaohongshu.com/solar/pre-trade/note/square", "note": "需登录；品牌合作接单"}, {"id": "douyin_creator", "group": "内容与种草", "name": "抖音创作者中心", "page": "视频上传", "url": "https://creator.douyin.com/creator-micro/content/upload", "note": "需登录；上传即到发布"}, {"id": "douyin_manage", "group": "内容与种草", "name": "抖音创作者中心", "page": "作品管理", "url": "https://creator.douyin.com/creator-micro/content/manage", "note": "需登录"}, {"id": "buyin", "group": "内容与种草", "name": "巨量百应", "page": "达人工作台", "url": "https://buyin.jinritemai.com/dashboard/live/author", "note": "需登录；带货/选品"}, {"id": "buyin_picks", "group": "内容与种草", "name": "巨量百应", "page": "精选联盟选品", "url": "https://buyin.jinritemai.com/dashboard/merch-picks", "note": "需登录"}, {"id": "qianchuan", "group": "内容与种草", "name": "巨量千川", "page": "投放看板", "url": "https://qianchuan.jinritemai.com/", "note": "需登录；投流"}, {"id": "ks_creator", "group": "内容与种草", "name": "快手创作者服务平台", "page": "个人主页/数据", "url": "https://cp.kuaishou.com/profile", "note": "需登录；粉丝数与作品数据在这里"}, {"id": "ks_star", "group": "内容与种草", "name": "磁力聚星", "page": "任务大厅", "url": "https://star.kuaishou.com/", "note": "需登录"}, {"id": "wxchannels", "group": "内容与种草", "name": "视频号助手", "page": "动态/直播管理", "url": "https://channels.weixin.qq.com/platform", "note": "需微信扫码登录"}, {"id": "taobao_seller", "group": "电商后台", "name": "千牛卖家中心", "page": "出售中的宝贝", "url": "https://myseller.taobao.com/home.htm/SellManage/on_sale", "note": "需登录；商品/订单都在这里"}, {"id": "taobao_publish", "group": "电商后台", "name": "淘宝", "page": "发布宝贝", "url": "https://item.upload.taobao.com/sell/publish.htm", "note": "需登录"}, {"id": "taobao_trade", "group": "电商后台", "name": "淘宝", "page": "已卖出的宝贝（订单）", "url": "https://trade.taobao.com/trade/itemlist/list_sold_items.htm", "note": "需登录"}, {"id": "qianniu", "group": "电商后台", "name": "千牛工作台", "page": "网页版工作台", "url": "https://qn.taobao.com/home.htm", "note": "需登录；客服/消息"}, {"id": "sycm", "group": "电商后台", "name": "生意参谋", "page": "经营总览", "url": "https://sycm.taobao.com/portal/home.htm", "note": "需登录；数据"}, {"id": "alimama", "group": "电商后台", "name": "阿里妈妈", "page": "万相台无界", "url": "https://one.alimama.com/index.html", "note": "需登录；付费推广"}, {"id": "tmall", "group": "电商后台", "name": "天猫商家中心", "page": "商家工作台", "url": "https://sell.tmall.com/", "note": "需登录；品牌店"}, {"id": "jd", "group": "电商后台", "name": "京东商家后台", "page": "商品管理", "url": "https://wares-jdm.jd.com/", "note": "需登录；京麦"}, {"id": "jd_order", "group": "电商后台", "name": "京东商家后台", "page": "订单管理", "url": "https://order.shop.jd.com/order/orderList", "note": "需登录"}, {"id": "jzt", "group": "电商后台", "name": "京准通", "page": "投放总览", "url": "https://jzt.jd.com/", "note": "需登录"}, {"id": "pdd_goods", "group": "电商后台", "name": "拼多多商家后台", "page": "商品列表", "url": "https://mms.pinduoduo.com/goods/goods_list", "note": "需登录"}, {"id": "pdd_order", "group": "电商后台", "name": "拼多多商家后台", "page": "订单列表", "url": "https://mms.pinduoduo.com/orders/list", "note": "需登录"}, {"id": "pdd_ads", "group": "电商后台", "name": "多多推广", "page": "推广后台", "url": "https://yingxiao.pinduoduo.com/", "note": "需登录"}, {"id": "douyin_shop", "group": "电商后台", "name": "抖店", "page": "商品管理", "url": "https://fxg.jinritemai.com/ffa/g/list", "note": "需登录；商家后台"}, {"id": "douyin_order", "group": "电商后台", "name": "抖店", "page": "订单管理", "url": "https://fxg.jinritemai.com/ffa/morder/order/list", "note": "需登录"}, {"id": "douyin_home", "group": "电商后台", "name": "抖店", "page": "店铺首页看板", "url": "https://fxg.jinritemai.com/ffa/mshop/homepage/index", "note": "需登录"}, {"id": "kuaishou", "group": "电商后台", "name": "快手小店", "page": "商品管理", "url": "https://s.kwaixiaodian.com/zone/goods/list", "note": "需登录"}, {"id": "kuaishou_home", "group": "电商后台", "name": "快手小店", "page": "商家工作台", "url": "https://s.kwaixiaodian.com/", "note": "需登录"}, {"id": "wxshop", "group": "电商后台", "name": "微信小店", "page": "小店后台", "url": "https://channels.weixin.qq.com/shop", "note": "需微信扫码"}, {"id": "xianyu", "group": "电商后台", "name": "闲鱼", "page": "网页版主站", "url": "https://www.goofish.com/", "note": "需登录；无独立卖家后台，网页版即主站"}, {"id": "xianyu_mine", "group": "电商后台", "name": "闲鱼", "page": "我的闲鱼", "url": "https://www.goofish.com/personal", "note": "需登录"}, {"id": "1688_work", "group": "电商后台", "name": "1688 卖家工作台", "page": "工作台首页", "url": "https://work.1688.com/", "note": "需登录；卖家侧"}, {"id": "1688_buy", "group": "电商后台", "name": "1688 采购", "page": "采购首页", "url": "https://www.1688.com/", "note": "需登录；买家侧找货"}, {"id": "dewu", "group": "电商后台", "name": "得物商家后台", "page": "商家中心", "url": "https://seller.dewu.com/", "note": "需登录"}, {"id": "vip", "group": "电商后台", "name": "唯品会商家", "page": "商家平台", "url": "https://mp.vip.com/", "note": "需登录"}, {"id": "suning", "group": "电商后台", "name": "苏宁商家", "page": "商家后台", "url": "https://sop.suning.com/", "note": "需登录"}, {"id": "zhuanzhuan", "group": "电商后台", "name": "转转商家", "page": "商家中心", "url": "https://seller.zhuanzhuan.com/", "note": "需登录"}, {"id": "youzan", "group": "电商后台", "name": "有赞", "page": "店铺看板", "url": "https://www.youzan.com/v4/dashboard", "note": "需登录"}, {"id": "weidian", "group": "电商后台", "name": "微店", "page": "店铺管理", "url": "https://d.weidian.com/", "note": "需登录"}, {"id": "meituan", "group": "电商后台", "name": "美团电商", "page": "商家中心", "url": "https://mall.meituan.com/", "note": "需登录"}, {"id": "bili_mall", "group": "电商后台", "name": "B站会员购", "page": "商家后台", "url": "https://mall.bilibili.com/", "note": "需登录"}, {"id": "youpin", "group": "电商后台", "name": "小米有品", "page": "商家后台", "url": "https://youpin.mi.com/", "note": "需登录"}, {"id": "yanxuan", "group": "电商后台", "name": "网易严选", "page": "商家后台", "url": "https://you.163.com/", "note": "需登录"}, {"id": "shopify", "group": "跨境与独立站", "name": "Shopify", "page": "Admin 后台", "url": "https://admin.shopify.com/", "note": "需登录；选店后进后台"}, {"id": "amazon", "group": "跨境与独立站", "name": "Amazon Seller", "page": "Seller Central 首页", "url": "https://sellercentral.amazon.com/home", "note": "需登录"}, {"id": "ebay", "group": "跨境与独立站", "name": "eBay", "page": "卖家总览", "url": "https://www.ebay.com/sh/ovw", "note": "需登录"}, {"id": "aliexpress", "group": "跨境与独立站", "name": "速卖通", "page": "卖家后台", "url": "https://gsp.aliexpress.com/", "note": "需登录"}, {"id": "temu", "group": "跨境与独立站", "name": "Temu 卖家", "page": "卖家中心", "url": "https://seller.kuajingmaihuo.com/", "note": "需登录"}, {"id": "tiktokshop", "group": "跨境与独立站", "name": "TikTok Shop", "page": "卖家中心", "url": "https://seller.tiktokglobalshop.com/homepage", "note": "需登录；需海外网络"}, {"id": "shopee", "group": "跨境与独立站", "name": "Shopee", "page": "卖家中心", "url": "https://seller.shopee.cn/", "note": "需登录"}, {"id": "lazada", "group": "跨境与独立站", "name": "Lazada", "page": "卖家中心", "url": "https://sellercenter.lazada.com/apps/seller/dashboard", "note": "需登录"}, {"id": "etsy", "group": "跨境与独立站", "name": "Etsy", "page": "店铺后台", "url": "https://www.etsy.com/your/shops/me/dashboard", "note": "需登录"}, {"id": "payhip", "group": "跨境与独立站", "name": "Payhip", "page": "Dashboard", "url": "https://payhip.com/dashboard", "note": "需登录；数字商品"}, {"id": "gumroad", "group": "跨境与独立站", "name": "Gumroad", "page": "Dashboard", "url": "https://gumroad.com/dashboard", "note": "需登录；数字商品"}, {"id": "kofi", "group": "跨境与独立站", "name": "Ko-fi", "page": "管理后台", "url": "https://ko-fi.com/manage", "note": "需登录；赞助/打赏"}, {"id": "openrouter_credits", "group": "AI 与额度", "name": "OpenRouter", "page": "余额与用量", "url": "https://openrouter.ai/settings/credits", "note": "需登录；余额与用量"}, {"id": "gemini_key", "group": "AI 与额度", "name": "Google AI Studio", "page": "API Key", "url": "https://aistudio.google.com/apikey", "note": "需 Google 登录"}, {"id": "groq_keys", "group": "AI 与额度", "name": "Groq", "page": "API Keys", "url": "https://console.groq.com/keys", "note": "需登录"}, {"id": "bigmodel_keys", "group": "AI 与额度", "name": "智谱 BigModel", "page": "API Keys", "url": "https://bigmodel.cn/usercenter/proj-mgmt/apikeys", "note": "需登录"}, {"id": "bailian", "group": "AI 与额度", "name": "阿里百炼", "page": "控制台", "url": "https://bailian.console.aliyun.com/", "note": "需阿里云登录"}, {"id": "siliconflow", "group": "AI 与额度", "name": "硅基流动", "page": "API 密钥", "url": "https://cloud.siliconflow.cn/account/ak", "note": "需登录"}, {"id": "ark", "group": "AI 与额度", "name": "火山方舟", "page": "控制台", "url": "https://console.volcengine.com/ark", "note": "需登录"}, {"id": "deepseek_usage", "group": "AI 与额度", "name": "DeepSeek", "page": "用量", "url": "https://platform.deepseek.com/usage", "note": "需登录；余额页可查"}, {"id": "moonshot_console", "group": "AI 与额度", "name": "Moonshot", "page": "账户信息", "url": "https://platform.moonshot.cn/console/info", "note": "需登录"}, {"id": "openai_usage", "group": "AI 与额度", "name": "OpenAI", "page": "Usage", "url": "https://platform.openai.com/usage", "note": "需登录"}, {"id": "anthropic_usage", "group": "AI 与额度", "name": "Anthropic", "page": "Usage", "url": "https://console.anthropic.com/settings/usage", "note": "需登录"}, {"id": "cf_dash", "group": "AI 与额度", "name": "Cloudflare", "page": "Dashboard", "url": "https://dash.cloudflare.com/", "note": "需登录；Workers/额度"}, {"id": "kaggle_settings", "group": "AI 与额度", "name": "Kaggle", "page": "Settings（GPU 配额）", "url": "https://www.kaggle.com/settings", "note": "需登录"}, {"id": "modal_settings", "group": "AI 与额度", "name": "Modal", "page": "Settings", "url": "https://modal.com/settings", "note": "需登录"}, {"id": "exa_dash", "group": "AI 与额度", "name": "Exa", "page": "API Keys", "url": "https://dashboard.exa.ai/api-keys", "note": "需登录"}, {"id": "brightdata_cp", "group": "AI 与额度", "name": "Bright Data", "page": "控制台", "url": "https://brightdata.com/cp/zones", "note": "需登录"}, {"id": "elevenlabs_sub", "group": "AI 与额度", "name": "ElevenLabs", "page": "订阅与额度", "url": "https://elevenlabs.io/app/subscription", "note": "需登录"}, {"id": "suno_account", "group": "AI 与额度", "name": "Suno", "page": "账户", "url": "https://suno.com/account", "note": "需登录"}, {"id": "kling", "group": "AI 与额度", "name": "Kling", "page": "创作台", "url": "https://klingai.com/", "note": "需登录"}, {"id": "krea", "group": "AI 与额度", "name": "Krea", "page": "创作台", "url": "https://www.krea.ai/", "note": "需登录"}, {"id": "leonardo", "group": "AI 与额度", "name": "Leonardo", "page": "创作台", "url": "https://app.leonardo.ai/", "note": "需登录"}, {"id": "runway", "group": "AI 与额度", "name": "Runway", "page": "工作台", "url": "https://app.runwayml.com/", "note": "需登录"}, {"id": "flow", "group": "AI 与额度", "name": "Google Flow", "page": "创作台", "url": "https://labs.google/fx/tools/flow", "note": "需 Google 登录"}, {"id": "hf", "group": "AI 与额度", "name": "HuggingFace", "page": "Tokens", "url": "https://huggingface.co/settings/tokens", "note": "需登录"}, {"id": "oci", "group": "基建", "name": "Oracle Cloud", "page": "实例列表", "url": "https://cloud.oracle.com/compute/instances", "note": "需登录；云服务器实例在这里"}, {"id": "aliyun_ecs", "group": "基建", "name": "阿里云", "page": "ECS 控制台", "url": "https://ecs.console.aliyun.com/", "note": "需登录"}, {"id": "tailscale", "group": "基建", "name": "Tailscale", "page": "机器列表", "url": "https://login.tailscale.com/admin/machines", "note": "需登录"}, {"id": "cf_zero", "group": "基建", "name": "Cloudflare Zero Trust", "page": "Tunnels", "url": "https://one.dash.cloudflare.com/", "note": "需登录；具名隧道在这里配"}, {"id": "github", "group": "基建", "name": "GitHub", "page": "仓库列表", "url": "https://github.com/", "note": "需登录"}]};var f=window.fetch;window.fetch=function(u,o){u=String(u);function r(x){return Promise.resolve({ok:true,status:200,json:function(){return Promise.resolve(x)},text:function(){return Promise.resolve(JSON.stringify(x))}})}if(u.indexOf('/api/state')>-1)return r(STATE);if(u.indexOf('/api/catalog')>-1)return r(CATALOG);if(u.indexOf('/api/')>-1||u.indexOf('/apc/')>-1)return r({ok:false,error:'演示版只读'});return f.apply(this,arguments)}})();
+</script>
+<script>
+'use strict';
+const MODULES = [
+  ['dash','总览仪表盘','▦'],['projects','项目台账','▤'],['due','截止倒计时','⏱'],
+  ['queue','派活队列','⇄'],['tools','AI 工具池','✦'],['accounts','账号库直达','◎'],
+  ['mail','邮箱入口','✉'],['ops','平台运营','◈'],['finance','收入台账','¥'],
+  ['free','免费资源','☁'],['devices','设备与节点','⌂'],['home','家宽优选','◍'],['archive','归档','▣'],
+  ['files','文件入口','🗀'],['rules','规则页','§'],['apc','AgentPeerChat','⇋']
+];
+const TARGETS = {projects:20, tools:20, archive:10, themes:5};
+const ACTIVE_PROJECT_FILTER='__today_active__';
+const ACTIVE_PROJECT_STATUSES=['待办','进行中','卡住','等待'];
+const ACCOUNT_LINKS = {
+  '抖音':[['douyin_creator','创作者中心·视频上传'],['douyin_manage','作品管理'],['douyin_shop','抖店·商品管理']],
+  '小红书':[['xhs_creator','发布笔记'],['xhs_notes','笔记管理'],['xhs_pgy','蒲公英']],
+  'B站':[['bili_mall','会员购商家后台'],['bili_home','创作中心','https://member.bilibili.com/platform/home']],
+  '快手':[['ks_creator','创作者服务平台'],['kuaishou','快手小店·商品管理'],['ks_star','磁力聚星']],
+  '视频号':[['wxchannels','视频号助手']],
+  'YouTube':[['yt_studio','YouTube Studio','https://studio.youtube.com/']],
+  'TikTok':[['tt_upload','TikTok Studio·上传','https://www.tiktok.com/tiktokstudio/upload'],['tt_creator','创作者中心','https://www.tiktok.com/creator-center']],
+  'Instagram':[['ig_pro','Instagram','https://www.instagram.com/']],
+  'X':[['x_home','X 主页','https://x.com/home']],
+  'Threads':[['threads','Threads','https://www.threads.net/']]
+};
+const STORE_LINKS = {
+  '闲鱼':[['xianyu','闲鱼·网页主站'],['xianyu_mine','我的闲鱼']],
+  '淘宝':[['taobao_seller','千牛·出售中的宝贝'],['taobao_publish','发布宝贝'],['sycm','生意参谋']],
+  '天猫':[['tmall','天猫商家中心']],'京东':[['jd','京东·商品管理'],['jd_order','订单管理']],
+  '拼多多':[['pdd_goods','拼多多·商品列表'],['pdd_order','订单列表']],
+  '抖音小店':[['douyin_shop','抖店·商品管理'],['douyin_order','订单管理'],['douyin_home','店铺看板']],
+  '快手小店':[['kuaishou','快手小店']],'小红书电商':[['xhs_creator','小红书·发布']],
+  '微信小店':[['wxshop','微信小店后台']],'1688':[['1688_work','1688 卖家工作台']],
+  'Shopify':[['shopify','Shopify Admin']],'Amazon':[['amazon','Seller Central']],
+  'eBay':[['ebay','卖家总览']],'TikTok Shop':[['tiktokshop','卖家中心']],
+  'Shopee':[['shopee','卖家中心']],'Lazada':[['lazada','卖家中心']],
+  'Etsy':[['etsy','店铺后台']],'AliExpress':[['aliexpress','卖家后台']],
+  'Temu':[['temu','卖家中心']]
+};
+let S=null, CAT=[], view='dash';
+const F={proj:'全部', tools:'全部', q:'', accq:'', accst:'全部', acccu:'全部', arcq:''};
+const STATUS_CLASS={'已完成':'t-ok','已到账':'t-ok','可用':'t-ok','运行中':'t-ok','在线':'t-ok','能派活':'t-ok',
+  '进行中':'t-blue','待办':'t-blue','等待':'t-blue','已上架':'t-blue',
+  '卡住':'t-bad','未核实':'t-warn','未查到':'t-gray','暂停':'t-warn','待配':'t-warn','审核中':'t-warn','排队':'t-warn',
+  '未验证':'t-gray','待结果':'t-warn','未到账':'t-warn','示例/待接通':'t-gray'};
+function cls(s){return STATUS_CLASS[s]||'t-gray'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function today(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function daysLeft(due){ if(!due) return null; const d=new Date(due+'T23:59:59+08:00'); return Math.ceil((d-today())/86400000) }
+function catById(id){return CAT.find(x=>x.id===id)}
+function linkHtml(pair){
+  const [id,label,raw]=pair; const c=catById(id);
+  if(!c&&!raw) return '';
+  const url=raw||c.url, name=label||(c.name+'·'+c.page), note=c?c.note:'';
+  return `<a class="btn s" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(note)}">${esc(name)} ↗</a>`;
+}
+async function api(action,args){
+  const r=await fetch('/api/action',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action,args})});
+  const j=await r.json();
+  if(!j.ok) toast(j.error||'操作失败'); return j;
+}
+async function reload(){ const r=await fetch('/api/state'); const j=await r.json(); S=j.state; render() }
+
+/* ---------------- 渲染 ---------------- */
+const V={};
+V.dash=()=>{
+  const ps=S.projects, act=ps.filter(p=>ACTIVE_PROJECT_STATUSES.includes(p.status));
+  const dueSoon=ps.filter(p=>p.due).map(p=>[p,daysLeft(p.due)]).sort((a,b)=>a[1]-b[1]);
+  const inc=S.finance.find(f=>f.kind==='已到账');
+  const can=S.tools.filter(t=>t.status==='能派活').length, v2=S.tools.filter(t=>t.vps2).length;
+  const rec=dueSoon.slice(0,4).map(([p,d])=>`<div class="item"><div class="h"><div class="n">${esc(p.name)}</div>
+    <span class="tag ${d<=7?'t-bad':d<=30?'t-warn':'t-gray'}">${d<0?'已过期':d===0?'今天':d+' 天'}</span></div>
+    <div class="meta">截止 ${esc(p.due)} · ${esc(p.status)}</div></div>`).join('');
+  const todo=act.slice(0,5).map(p=>`<div class="item"><div class="h"><div class="n">${esc(p.name)}</div>
+    <span class="tag ${cls(p.status)}">${esc(p.status)}</span></div>
+    <div class="nx">下一步：${esc(p.next||'未填')}</div></div>`).join('');
+  return `<div class="banner">演示数据：包内为<b>虚构示例</b>（艺人/项目/店铺均为示例），登录后可增删改成你自己的数据。<b>无实时接入</b>，页面不会自动同步外部状态。</div>
+  <div class="grid g4">
+    <div class="card" data-act="proj-filter" data-v="${ACTIVE_PROJECT_FILTER}" style="cursor:pointer"><h3>今日待办</h3><div class="kpi">${act.length}<small>项在跑/待办</small></div>
+      <div class="muted" style="font-size:12.5px;margin-top:6px">卡住 ${ps.filter(p=>p.status==='卡住').length} 项 · 台账已登记 ${ps.length}/${TARGETS.projects}</div></div>
+    <div class="card"><h3>最近截止</h3><div class="kpi">${dueSoon[0]?dueSoon[0][1]+'<small>天后 · '+esc(dueSoon[0][0].due)+'</small>':'—'}</div>
+      <div class="muted" style="font-size:12.5px;margin-top:6px">${dueSoon[0]?esc(dueSoon[0][0].name):'没有带截止日的条目'}</div></div>
+    <div class="card"><h3>收入（已到账）</h3><div class="kpi">¥${inc?inc.amount.toFixed(2):'0.00'}<small>示例</small></div>
+      <div class="muted" style="font-size:12.5px;margin-top:6px">示例数据，可在收入台账增删改</div></div>
+    <div class="card"><h3>AI 额度</h3><div class="kpi">${can}<small>/ ${S.tools.length} 可派活</small></div>
+      <div class="bar"><i style="width:${Math.round(can/S.tools.length*100)}%"></i></div>
+      <div class="muted" style="font-size:12.5px;margin-top:6px">服务器上可派活 ${v2} 个 · 额度池 ${S.quotas.length} 条</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h3>最近 4 个截止</h3>${rec||'<div class="empty">没有截止日</div>'}</div>
+    <div class="card" data-act="proj-filter" data-v="${ACTIVE_PROJECT_FILTER}" style="cursor:pointer"><h3>今日待办（前 5）</h3>${todo||'<div class="empty">没有待办</div>'}</div>
+  </div>
+  <div class="sec">常用后台（点开就是完整后台页，不是首页）</div>
+  <div class="rowline">${['douyin_shop','taobao_seller','xianyu','xhs_creator','buyin','kuaishou','wxshop','pdd_goods','amazon','openrouter_credits'].map(id=>linkHtml([id])).join('')}</div>`;
+};
+
+V.projects=()=>{
+  const all=['全部','待办','进行中','卡住','等待','暂停','已完成','未核实','待结果'];
+  const list=S.projects.filter(p=>F.proj==='全部'||(F.proj===ACTIVE_PROJECT_FILTER?ACTIVE_PROJECT_STATUSES.includes(p.status):p.status===F.proj));
+  const rows=list.map(p=>{
+    const d=daysLeft(p.due);
+    return `<div class="item"><div class="h">
+      <div class="n">${esc(p.name)}</div>
+      <select data-act="proj-status" data-id="${p.id}" class="psel" style="width:auto;min-height:36px;padding:4px 8px;font-size:12.5px">
+        ${['待办','进行中','等待','卡住','暂停','已完成','未核实','待结果'].map(s=>`<option ${s===p.status?'selected':''}>${s}</option>`).join('')}
+      </select></div>
+      <div class="meta">截止 ${p.due?esc(p.due)+(d!=null?` · ${d<0?'已过期':d===0?'今天':d+' 天后'}`:''):'未设截止'} · 来源 ${esc(p.src||'—')}${p.goalId?` · <code>${esc(p.goalId)}</code>`:''}${p.slug?` · ${esc(p.slug)}`:''}</div>
+      <div class="nx">下一步：${esc(p.next||'未填')}</div>
+      <div class="rowline" style="margin-top:8px"><button class="btn s" data-edit="projects:${p.id}">编辑</button><button class="btn s d" data-del="projects:${p.id}">删除</button></div></div>`;
+  }).join('');
+  const LG=null;
+  return `<div class="stat"><div>已登记 <b>${S.projects.length}</b> / 目标 ${TARGETS.projects} 项</div>
+    <div>有截止日 <b>${S.projects.filter(p=>p.due).length}</b></div>
+    <div>卡住 <b>${S.projects.filter(p=>p.status==='卡住').length}</b></div></div>
+    <div class="banner">项目台账示例数据，可增删改、改状态。</div>
+    <div class="chips">${all.map(s=>`<button class="chip ${s===F.proj?'on':''}" data-act="proj-filter" data-v="${s}">${s}</button>`).join('')}</div>
+    <div class="grid g2">${rows||'<div class="empty">这个状态下没有条目</div>'}</div>
+    <div class="card" style="margin-top:12px"><h3>新增一条台账</h3>
+      <div class="grid g2">
+        <label><small>名称</small><input id="np-name" placeholder="例如：闲鱼上架 5 件冬款"></label>
+        <label><small>截止日（可空）</small><input id="np-due" type="date"></label>
+      </div>
+      <label style="display:block;margin-top:8px"><small>下一步</small><input id="np-next" placeholder="谁在什么时候做什么"></label>
+      <div class="rowline" style="margin-top:10px"><button class="btn p" data-act="proj-add">加入台账</button></div>
+    </div>`;
+};
+
+V.due=()=>{
+  const rows=S.projects.filter(p=>p.due).map(p=>[p,daysLeft(p.due)]).sort((a,b)=>a[1]-b[1]);
+  const html=rows.map(([p,d])=>{
+    const bad=d<=7, warn=d<=30;
+    return `<div class="item" style="${bad?'border-color:#5c2020;background:#1b1110':''}">
+      <div class="h"><div class="n">${esc(p.name)}</div>
+      <span class="tag ${bad?'t-bad':warn?'t-warn':'t-gray'}">${d<0?'已过期 '+(-d)+' 天':d===0?'今天到期':d+' 天后'}</span></div>
+      <div class="meta">${esc(p.due)} · ${esc(p.status)} · 来源 ${esc(p.src||'—')}</div>
+      <div class="nx">${esc(p.next||'')}</div></div>`}).join('');
+  return `<div class="stat"><div>带截止日 <b>${rows.length}</b> 条</div>
+    <div>7 天内 <b style="color:#ff9a9a">${rows.filter(r=>r[1]<=7&&r[1]>=0).length}</b></div>
+    <div>30 天内 <b>${rows.filter(r=>r[1]<=30&&r[1]>7).length}</b></div><div>参考日 <b>今天</b></div></div>
+    ${rows.length?html:'<div class="empty">没有带截止日的条目，去台账里补</div>'}`;
+};
+
+const Q_STATES=['进行中','已完成','卡住'];
+const Q_VERIFY=['','仍有效','已解决','未验证'];
+function qCard(x,showVerify){
+  return `<div class="item">
+    <div class="h"><div class="n">${esc(x.task||'')}</div><span class="tag ${cls(x.state)}">${esc(x.state)}</span></div>
+    <div class="meta">负责 ${esc(x.who||'—')} · 更新 ${esc(x.date||'—')}${showVerify&&x.verify?' · 核实 '+esc(x.verify):''} · 来源 ${esc(x.origin||'手工')}</div>
+    ${x.blocker?`<div class="nx">${showVerify?'卡在':'说明'}：${esc(x.blocker)}</div>`:''}
+    ${x.evidence?`<div class="nx" style="opacity:.72">依据：${esc(x.evidence)}</div>`:''}
+    <div class="rowline" style="margin-top:8px"><button class="btn s" data-edit="queue:${x.id}">编辑</button><button class="btn d" data-del="queue:${x.id}">删除</button></div>
+  </div>`}
+V.queue=()=>{
+  const q=S.queue||[];
+  const doing=q.filter(x=>x.state==='进行中');
+  const done=q.filter(x=>x.state==='已完成');
+  const stuckAll=q.filter(x=>x.state==='卡住');
+  const stuck=stuckAll.filter(x=>x.verify==='仍有效');
+  const resolved=stuckAll.filter(x=>x.verify==='已解决');
+  const unver=stuckAll.filter(x=>x.verify!=='仍有效'&&x.verify!=='已解决');
+  const list=(arr,sv,empty)=>arr.length?arr.map(x=>qCard(x,sv)).join(''):`<div class="empty">${empty}</div>`;
+  return `<div class="stat">
+    <div>正在干活 <b>${doing.length}</b> 条</div>
+    <div>已完成 <b>${done.length}</b> 条</div>
+    <div>真卡住 <b style="color:#ff9a9a">${stuck.length}</b> 条</div></div>
+  <div class="banner">派活队列示例数据，可增删改、存服务器重启不丢。</div>
+  <div class="sec">① 正在干活（${doing.length}）</div>${list(doing,false,'当前没有进行中的活')}
+  <div class="sec">② 已完成（${done.length}）</div>${list(done,false,'还没有已完成条目')}
+  <div class="sec">③ 真卡住（${stuck.length} · 只留当前有效卡点）</div>${list(stuck,true,'没有当前有效卡点')}
+  <div class="sec">已解决（${resolved.length} · 保留记录，不删）</div>${list(resolved,true,'无')}
+  <div class="sec">未验证（${unver.length} · 拿不准，保留）</div>${list(unver,true,'无')}
+  <div class="card" style="margin-top:14px"><h3>新增一条派活</h3>
+    <div class="grid g2">
+      <label><small>标题（干什么）</small><input id="nq-task" placeholder="一句话说清交付物"></label>
+      <label><small>负责工具 / 人</small><input id="nq-who" placeholder="例如：Codex（vps2）"></label>
+    </div>
+    <div class="grid g2" style="margin-top:8px">
+      <label><small>状态</small><select id="nq-state"><option>进行中</option><option>已完成</option><option>卡住</option></select></label>
+      <label><small>核实结论（卡住时填）</small><select id="nq-verify"><option value="">—</option><option>仍有效</option><option>已解决</option><option>未验证</option></select></label>
+    </div>
+    <label style="display:block;margin-top:8px"><small>更新日期</small><input id="nq-date" value=""></label>
+    <label style="display:block;margin-top:8px"><small>备注 / 卡点（可空）</small><input id="nq-blocker" placeholder="缺什么 / 等谁 / 依据"></label>
+    <div class="rowline" style="margin-top:10px"><button class="btn p" data-act="queue-add">加入队列</button></div></div>`;
+};
+V.tools=()=>{
+  const can=S.tools.filter(t=>t.status==='能派活'), v2=S.tools.filter(t=>t.vps2);
+  const f=F.tools, q=F.q.trim().toLowerCase();
+  let list=S.tools;
+  if(f==='能派活') list=can; else if(f==='vps2') list=v2;
+  else if(f==='待配') list=S.tools.filter(t=>t.status==='待配');
+  else if(f==='卡住') list=S.tools.filter(t=>t.status==='卡住');
+  if(q) list=list.filter(t=>(t.name+t.cat+t.pool+t.note).toLowerCase().includes(q));
+  const cards=list.map(t=>`<div class="item"><div class="h"><div class="n">${esc(t.name)}${t.ver?` <span class="dim2" style="font-weight:400;font-size:12px">v${esc(t.ver)}</span>`:''}</div>
+      <span class="tag ${cls(t.status)}">${esc(t.status)}</span></div>
+      <div class="rowline" style="margin-top:6px">
+        <span class="tag t-gray">${esc(t.cat||'未分类')}</span>
+        ${t.vps2?'<span class="tag t-blue">vps2 可派活</span>':''}
+        <span class="tag t-gray">${esc(t.pool||'—')}</span></div>
+      <div class="meta">额度：${esc(t.quota||'未查到')}</div>
+      <div class="meta">重置：${esc(t.reset||'未查到')}</div>
+      ${t.note?`<div class="nx">${esc(t.note)}</div>`:''}
+      <div class="rowline" style="margin-top:8px"><button class="btn s" data-edit="tools:${t.id}">编辑</button><button class="btn s d" data-del="tools:${t.id}">删除</button></div></div>`).join('');
+  return `<div class="stat"><div>全部 <b>${S.tools.length}</b> 个</div>
+    <div>能派活 <b>${can.length}</b></div><div>vps2 可派活 <b>${v2.length}</b></div>
+    <div>待配 <b>${S.tools.filter(t=>t.status==='待配').length}</b></div>
+    <div>卡住 <b>${S.tools.filter(t=>t.status==='卡住').length}</b></div></div>
+    <div class="banner">AI 工具池示例数据：登记你常用的 AI 工具、状态与额度，可增删改。</div>
+    <div class="chips">${[['全部','全部 43'],['能派活','能派活 41'],['vps2','vps2 11'],['待配','待配'],['卡住','卡住']].map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-act="tool-filter" data-v="${k}">${l}</button>`).join('')}</div>
+    <input id="toolq" placeholder="搜工具名 / 类别 / 额度池" value="${esc(F.q)}" data-act="tool-q" style="margin-bottom:12px">
+    <div class="grid g2">${cards||'<div class="empty">没有匹配的工具</div>'}</div>`;
+};
+
+V.accounts=()=>{
+  const q=(F.accq||'').trim().toLowerCase();
+  const statuses=['全部',...[...new Set(S.accounts.map(a=>a.status))]];
+  const custodies=['全部',...[...new Set(S.accounts.map(a=>a.custody))]];
+  const list=S.accounts.filter(a=>{
+    if(F.accst&&F.accst!=='全部'&&a.status!==F.accst) return false;
+    if(F.acccu&&F.acccu!=='全部'&&a.custody!==F.acccu) return false;
+    if(q&&((a.site+' '+(a.identifier||'')+' '+a.custody+' '+a.status+' '+(a.note||'')).toLowerCase().indexOf(q)<0)) return false;
+    return true;
+  });
+  const cap=120, shown=list.slice(0,cap);
+  const rows=shown.map(a=>`<div class="item">
+    <div class="h"><div class="n">${esc(a.site)}</div><span class="tag ${cls(a.status)}">${esc(a.status)}</span></div>
+    <div class="meta">标识：<b>${esc(a.identifier||'未填')}</b></div>
+    <div class="meta">保管：${esc(a.custody||'未填')} · 来源 <span class="tag t-gray">${esc(a.source||'—')}</span></div>
+    ${a.login?`<div class="rowline" style="margin-top:8px"><a class="btn s" href="${esc(a.login)}" target="_blank" rel="noopener noreferrer">登录入口 ↗</a></div>`:'<div class="meta" style="color:#8b93a3">没有可直达的网页登录入口（内网设备或非网页服务）</div>'}
+    ${a.note?`<div class="nx">${esc(a.note)}</div>`:''}
+    <div class="rowline" style="margin-top:8px"><button class="btn s" data-edit="accounts:${a.id}">编辑</button><button class="btn s d" data-del="accounts:${a.id}">删除</button></div></div>`).join('');
+  const links=(S.accountLinks||[]).map(a=>`<div class="item"><div class="h"><div class="n">${esc(a.platform)} · ${esc(a.handle)}</div><span class="tag t-gray">未验证</span></div>
+    <div class="meta">ID：${esc(a.pid||'未查到')} · 粉丝：${a.followers==null?'<b>未验证</b>':esc(a.followers)}</div>
+    <div class="rowline" style="margin-top:9px">${(ACCOUNT_LINKS[a.platform]||[]).map(linkHtml).join('')||'<span class="dim2" style="font-size:12.5px">这个平台还没配到具体后台页</span>'}</div>
+    <div class="rowline" style="margin-top:8px"><button class="btn s" data-edit="accountLinks:${a.id}">改备注</button></div></div>`).join('');
+  const stores=S.stores.map(s=>`<span class="tag ${cls(s.status)}" title="${esc(s.note||'')}">${esc(s.platform)}${s.name&&s.name!=='待建店'?'·'+esc(s.name):'·待建店'}</span>`).join('');
+  return `<div class="stat"><div>账号库 <b>${S.accounts.length}</b> 条</div><div>筛选后 <b>${list.length}</b> 条</div>
+    <div>平台直达 <b>${(S.accountLinks||[]).length}</b> 个</div><div>店铺位 <b>${S.stores.length}</b> 个</div></div>
+    <div class="banner"><b>这里不存任何密码、密钥、验证码</b>，只有站点、标识、保管位置、状态、登录入口、备注。示例数据，可增删改。</div>
+    <input id="accq" placeholder="搜站点 / 标识 / 保管位置 / 备注" value="${esc(F.accq||'')}" data-act="acc-q" style="margin-bottom:10px">
+    <div class="chips">${statuses.map(st=>`<button class="chip ${st===(F.accst||'全部')?'on':''}" data-act="acc-st" data-v="${esc(st)}">${esc(st)}${st==='全部'?'':' '+S.accounts.filter(a=>a.status===st).length}</button>`).join('')}</div>
+    <label style="display:block;margin-bottom:12px"><small>保管位置</small><select id="acccu" data-act="acc-cu">${custodies.map(c=>`<option ${c===(F.acccu||'全部')?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+    ${list.length>cap?`<div class="muted" style="font-size:12.5px;margin-bottom:8px">命中 ${list.length} 条，先列前 ${cap} 条；再输两个字收窄就行。</div>`:''}
+    <div class="grid g2">${rows||'<div class="empty">没有匹配的账号</div>'}</div>
+    <div class="card" style="margin-top:12px"><h3>新增一条账号</h3>
+      <div class="grid g2">
+        <label><small>站点（域名或平台名）</small><input id="na-site" placeholder="例如 github.com"></label>
+        <label><small>标识（邮箱 / UID / 手机）</small><input id="na-id" placeholder="例如 kk@example.com"></label></div>
+      <div class="grid g2" style="margin-top:8px">
+        <label><small>保管位置</small><input id="na-cu" placeholder="例如 Chrome 本地"></label>
+        <label><small>状态</small><select id="na-st">${statuses.filter(st=>st!=='全部').map(st=>`<option>${esc(st)}</option>`).join('')}<option>未验证</option></select></label></div>
+      <label style="display:block;margin-top:8px"><small>登录入口（留空就按站点自动补 https://）</small><input id="na-login" placeholder="可空"></label>
+      <label style="display:block;margin-top:8px"><small>备注</small><input id="na-note" placeholder="可空"></label>
+      <div class="rowline" style="margin-top:10px"><button class="btn p" data-act="acc-add">加入账号库</button></div>
+      <div class="muted" style="font-size:12.5px;margin-top:8px">这个表单<b>没有密码字段</b>，也永远不会加。</div></div>
+    <div class="sec">10 个平台直达（原样保留）</div>${links}
+    <div class="sec">70 个店铺位（可编辑）</div>
+    <div class="grid g2">${S.stores.map(st=>`<div class="item"><div class="h"><div class="n">${esc(st.platform)} · ${esc(st.name||'待建店')}</div><span class="tag ${cls(st.status)}">${esc(st.status)}</span></div>
+      <div class="meta">${esc(st.note||'—')}</div>
+      <div class="rowline" style="margin-top:8px"><button class="btn s" data-edit="stores:${st.id}">编辑</button><button class="btn s d" data-del="stores:${st.id}">删除</button></div></div>`).join('')}</div>`;
+};
+
+V.mail=()=>{
+  const c=S.mailboxes.map(m=>`<div class="item"><div class="h"><div class="n">${esc(m.name)}</div>
+    <span class="tag ${m.url?'t-blue':'t-gray'}">${m.url?'有入口':'未查到'}</span></div>
+    <div class="meta">${esc(m.addr||'未查到')}</div>
+    <div class="nx">${esc(m.src||'')}</div>
+    ${m.url?`<div class="rowline" style="margin-top:9px"><a class="btn s" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">打开 ↗</a></div>`:''}
+    <div class="rowline" style="margin-top:8px"><button class="btn s" data-edit="mailboxes:${m.id}">编辑</button><button class="btn s d" data-del="mailboxes:${m.id}">删除</button></div></div>`).join('');
+  const led=S.emailLedger||{entries:[],source_note:''};
+  const ledRows=(led.entries||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(e=>`<div class="item"><div class="h"><div class="n">${esc(e.date)} · ${esc(e.mailbox)}</div>
+    <span class="tag ${cls(e.status)}">${esc(e.status)}</span></div>
+    <div class="nx">${esc(e.summary)}</div></div>`).join('');
+  return `<div class="banner">邮箱入口示例数据，可增删改。</div>${c}
+  <div class="sec">每日邮箱台账</div>
+  <div class="card"><h3>每日邮箱台账 · 按日期倒序（${(led.entries||[]).length} 条）</h3>
+    ${ledRows||'<div class="empty">暂无台账</div>'}
+    <div class="meta" style="margin-top:10px">数据来源：${esc(led.source_note||'未查到')}</div></div>`;
+};
+
+V.ops=()=>{
+  const LK=S.accountLinks||[];
+  const dom=LK.filter(a=>a.region==='domestic'), ov=LK.filter(a=>a.region==='overseas');
+  const c=a=>`<div class="item"><div class="h"><div class="n">${esc(a.platform)} · ${esc(a.handle)}</div><span class="tag t-gray">发布状态未验证</span></div>
+    <div class="meta">粉丝：${a.followers==null?'未验证':'<b>'+esc(a.followers)+'</b>'} · ID：${esc(a.pid||'未查到')} · 最后已知 ${esc(a.lastKnown||'未查到')}</div>
+    <div class="rowline" style="margin-top:8px">${(ACCOUNT_LINKS[a.platform]||[]).map(linkHtml).join('')}</div></div>`;
+  const st=S.stores.filter(s=>['闲鱼','抖音小店','小红书电商','快手小店'].includes(s.platform)).map(s=>
+    `<div class="item"><div class="h"><div class="n">${esc(s.platform)} · ${esc(s.name)}</div><span class="tag ${cls(s.status)}">${esc(s.status)}</span></div>
+     <div class="meta">${esc(s.note||'没有在架/订单数据')}</div>
+     <div class="rowline" style="margin-top:8px">${(STORE_LINKS[s.platform]||[]).map(linkHtml).join('')}</div></div>`).join('');
+  return `<div class="banner">粉丝量和发布状态需手动维护：本平台不接官方数据接口、不登录你的账号。页面保证「点一下就落到那家平台的具体后台页」。</div>
+    <div class="sec">国内账号（${dom.length}）</div>${dom.map(c).join('')}
+    <div class="sec">海外账号（${ov.length}）</div>${ov.map(c).join('')}
+    <div class="sec">店铺与发布</div>${st}
+    <div class="sec">商品（${S.products.length}）</div>
+    ${S.products.map(p=>`<div class="item"><div class="h"><div class="n">${esc(p.title)}</div>
+      <select data-act="prod-status" data-id="${p.id}" class="psel" style="width:auto;min-height:36px;padding:4px 8px;font-size:12.5px">
+        ${['待上架','已上架','已下架','售罄'].map(x=>`<option ${x===p.status?'selected':''}>${x}</option>`).join('')}</select></div>
+      <div class="meta">${esc(p.platform||'')} · 售价 ¥${(p.price||0).toFixed(2)} · 成本 ¥${(p.cost||0).toFixed(2)} · 库存 ${p.stock==null?'未查到':p.stock}</div>
+      <div class="nx">${esc(p.note||'')}</div></div>`).join('')||'<div class="empty">还没有商品</div>'}
+    <div class="card" style="margin-top:10px"><h3>加一个商品</h3>
+      <div class="grid g2">
+        <label><small>标题</small><input id="npr-title" placeholder="例如：纯棉四件套 60 支"></label>
+        <label><small>售价（元）</small><input id="npr-price" type="number" step="0.01" placeholder="129"></label></div>
+      <div class="grid g2" style="margin-top:8px">
+        <label><small>平台</small><input id="npr-plat" placeholder="1688 → 抖音小店"></label>
+        <label><small>状态</small><select id="npr-status"><option>待上架</option><option>已上架</option><option>已下架</option><option>售罄</option></select></label></div>
+      <div class="rowline" style="margin-top:10px"><button class="btn p" data-act="prod-add">加进商品表</button></div></div>
+    <div class="sec">订单（${S.orders.length}）</div>
+    ${S.orders.map(o=>`<div class="item"><div class="h"><div class="n">${esc(o.title)}</div><span class="tag ${cls(o.status)}">${esc(o.status)}</span></div>
+      <div class="meta">${esc(o.platform||'')} · ¥${(o.amount||0).toFixed(2)} · ${esc(o.note||'')}</div></div>`).join('')||'<div class="empty">还没有订单</div>'}
+    <div class="sec">评论（${S.comments.length}）</div>
+    ${S.comments.map(c=>`<div class="item"><div class="h"><div class="n">${esc(c.author)}：${esc(c.text)}</div><span class="tag ${cls(c.status)}">${esc(c.status)}</span></div>
+      <div class="nx">回复：${esc(c.reply||'未回复')}</div>
+      <div class="rowline" style="margin-top:8px"><button class="btn s" data-act="cmt-reply" data-id="${c.id}">${c.status==='已回复'?'改一条回复':'回复这条'}</button></div></div>`).join('')||'<div class="empty">还没有评论</div>'}`;
+};
+
+V.finance=()=>{
+  const paid=S.finance.filter(f=>f.kind==='已到账').reduce((s,f)=>s+(f.amount||0),0);
+  const c=S.finance.map(f=>`<div class="item"><div class="h"><div class="n">${esc(f.name)}</div>
+    <span class="tag ${cls(f.status)}">${esc(f.status)}</span></div>
+    <div class="meta">${esc(f.kind)} · 金额 ${f.amount==null?'未查到':'¥'+f.amount.toFixed(2)}</div>
+    <div class="nx">${esc(f.note||'')} · 来源 ${esc(f.src||'')}</div></div>`).join('');
+  return `<div class="grid g4" style="margin-bottom:12px">
+    <div class="card"><h3>已到账</h3><div class="kpi">¥${paid.toFixed(2)}</div><div class="muted" style="font-size:12.5px">闲鱼两单</div></div>
+    <div class="card"><h3>待结果</h3><div class="kpi">1<small>笔</small></div><div class="muted" style="font-size:12.5px">比赛奖金，金额未查到</div></div>
+    <div class="card"><h3>待提交</h3><div class="kpi">0</div><div class="muted" style="font-size:12.5px">没有待提交项的证据</div></div>
+    <div class="card"><h3>支出</h3><div class="kpi">未查到</div><div class="muted" style="font-size:12.5px">12-09 导出全是 $0/未绑卡</div></div></div>
+    ${c}
+    <div class="card" style="margin-top:12px"><h3>记一笔</h3>
+      <div class="grid g2">
+        <label><small>类型</small><select id="nf-kind"><option>已到账</option><option>待结果</option><option>待提交</option><option>支出</option></select></label>
+        <label><small>金额（元）</small><input id="nf-amount" type="number" step="0.01" placeholder="59.80"></label></div>
+      <label style="display:block;margin-top:8px"><small>名称</small><input id="nf-name" placeholder="例如：闲鱼 2 单"></label>
+      <div class="rowline" style="margin-top:10px"><button class="btn p" data-act="fin-add">记上</button></div></div>`;
+};
+
+V.free=()=>{
+  const q=S.quotas.map(x=>`<div class="item"><div class="h"><div class="n">${esc(x.name)}</div><span class="tag ${cls(x.status)}">${esc(x.status)}</span></div>
+    <div class="meta">${esc(x.kind)} · ${esc(x.quota)}</div>
+    <div class="meta">重置：${esc(x.reset_cycle||'—')}${x.expires_at?' · 到期：'+esc(x.expires_at):''}</div>
+    ${x.note?`<div class="nx">${esc(x.note)}</div>`:''}
+    <div class="rowline" style="margin-top:8px"><button class="btn s" data-edit="quotas:${x.id}">编辑</button><button class="btn s d" data-del="quotas:${x.id}">删除</button></div></div>`).join('');
+  const withExp=S.devices.filter(d=>d.expires).map(d=>`<div class="item"><div class="h"><div class="n">${esc(d.name)}</div><span class="tag t-warn">${esc(d.expires)}</span></div><div class="meta">${esc(d.evidence||'')}${deviceLink(d)}</div></div>`).join('');
+  return `<div class="stat"><div>免费额度 <b>${S.quotas.length}</b> 条</div>
+    <div>可用 <b>${S.quotas.filter(x=>x.status==='可用').length}</b></div>
+    <div>带到期日 <b>${S.devices.filter(d=>d.expires).length}</b> 项</div></div>
+    <div class="sec">带到期日（先盯这些）</div>${withExp||'<div class="empty">没有带到期日的记录</div>'}
+    <div class="sec">额度池（${S.quotas.length}）</div>${q}`;
+};
+
+V.devices=()=>{
+  const c=S.devices.map(d=>`<div class="item"><div class="h"><div class="n">${esc(d.name)}</div><span class="tag ${cls(d.status)}">${esc(d.status)}</span></div>
+    <div class="meta">${esc(d.kind||'')}${d.expires?' · 到期 '+esc(d.expires):''}</div>
+    <div class="nx">${esc(d.evidence||'')}${deviceLink(d)}</div>
+    <div class="rowline" style="margin-top:8px"><button class="btn s" data-edit="devices:${d.id}">编辑</button><button class="btn s d" data-del="devices:${d.id}">删除</button></div></div>`).join('');
+  return `<div class="stat"><div>条目 <b>${S.devices.length}</b></div>
+    <div>运行中/可用 <b>${S.devices.filter(d=>['运行中','在线','可用'].includes(d.status)).length}</b></div>
+    <div>未核实/未查到 <b>${S.devices.filter(d=>['未核实','未查到'].includes(d.status)).length}</b></div></div>
+    <div class="banner">设备与节点示例数据，可增删改；下方按钮可现场探测你的服务器端口。</div>
+    <div class="rowline" style="margin-bottom:12px"><button class="btn" data-act="probe">现场再测一次服务器</button></div>
+    <div id="proberes"></div>${c}`;
+};
+function deviceLink(d){
+  const url=d.url||(d.name==='VPNGate 节点池'?'https://www.vpngate.net/EN/':'');
+  if(!/^https?:\/\//i.test(url)) return '';
+  return ` · <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(d.name==='VPNGate 节点池'?'VPNGate 官网':'打开链接')}</a>`;
+}
+
+const ARCH_SRC=`<div class="card" style="margin-top:12px"><h3>归档说明</h3><div class="meta">归档条目示例数据，可增删改；历史页面文件放 public/archive/&lt;slug&gt;/index.html。</div></div>`;
+V.archive=()=>{
+  const items=S.archive.items, themes=S.archive.themes;
+  const q=(F.arcq||'').trim().toLowerCase();
+  const hit=items.filter(i=>!q||((i.title+' '+i.group+' '+(i.caliber||'')+' '+(i.note||'')).toLowerCase().indexOf(q)>=0));
+  const totalAssets=items.reduce((a,i)=>a+(i.assetCount||0),0);
+  const card=i=>`<div class="item">
+    <div class="h"><div class="n">${esc(i.title)}</div>
+      <span class="tag ${i.kind==='empty'?'t-warn':(i.kind==='vault'||i.assetCount)?'t-blue':'t-gray'}">${i.kind==='empty'?'源存档 0 行':i.kind==='vault'?'实时账号库':(i.assetCount?i.assetCount+' 个附件':'无附件')}</span></div>
+    <div class="meta">口径：${esc(i.caliber||'—')}</div>
+    ${i.note?`<div class="nx" style="color:#f0b37e">${esc(i.note)}</div>`:''}
+    <div class="rowline" style="margin-top:8px">
+      ${i.kind==='vault'?`<a class="btn s" href="#/accounts">进入账号库 →</a>`:((i.kind==='page'||i.kind==='empty')?`<a class="btn s" href="/a/${esc(i.slug)}/" target="_blank" rel="noopener noreferrer">打开这一页 ↗</a>`:'')}
+      <button class="btn s" data-edit="archiveItems:${i.id}">改标题/备注</button>
+      <button class="btn s d" data-del="archiveItems:${i.id}">删除</button></div>
+    ${i.assetCount?`<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12.5px;color:#9aa3b2;min-height:44px;display:flex;align-items:center">${i.assetCount} 个附件 · 点开逐个打开或下载</summary>
+      ${(i.assets||[]).map(a=>`<div class="arow"><div class="afile">${esc(a.path)} · ${Math.round((a.size||0)/1024)} KB</div>
+        <a class="btn s" href="/a/${esc(i.slug)}/${esc(a.path)}" target="_blank" rel="noopener noreferrer">打开</a>
+        <a class="btn s" href="/a/${esc(i.slug)}/${esc(a.path)}?dl=1">下载</a></div>`).join('')}</details>`:''}
+    </div>`;
+  const groups=themes.map(t=>{const l=hit.filter(i=>i.group===t);
+    return `<div class="card"><h3>${esc(t)} · ${l.length} 条</h3>${l.length?l.map(card).join(''):'<div class="empty">这一组没有匹配</div>'}</div>`;}).join('');
+  const extra=[...new Set(hit.map(i=>i.group))].filter(t=>!themes.includes(t));
+  const extraHtml=extra.map(t=>{const l=hit.filter(i=>i.group===t);
+    return `<div class="card"><h3>${esc(t)} · ${l.length} 条</h3>${l.map(card).join('')}</div>`;}).join('');
+  return `<div class="stat"><div>归档 <b>${items.length}</b> 条</div><div>主题 <b>${themes.length}</b> 组</div>
+    <div>附件 <b>${totalAssets}</b> 个</div><div>历史页面 <b>${items.filter(i=>i.kind==='page'||i.kind==='empty').length}</b> 个</div></div>
+    <input id="arcq" placeholder="搜标题 / 口径 / 备注" value="${esc(F.arcq||'')}" data-act="arc-q" style="margin-bottom:12px">
+    <div id="arc-res"></div>
+    ${groups}${extraHtml}
+    <div class="card" style="margin-top:12px"><h3>新增一条归档（手写笔记）</h3>
+      <div class="grid g2">
+        <label><small>标题</small><input id="ar-title" placeholder="例如：冬款选品结论"></label>
+        <label><small>主题</small><select id="ar-group">${themes.map(t=>`<option>${esc(t)}</option>`).join('')}</select></label></div>
+      <label style="display:block;margin-top:8px"><small>口径（这页是怎么来的、准不准）</small><input id="ar-caliber" placeholder="例如 手写补充，未核实"></label>
+      <label style="display:block;margin-top:8px"><small>备注</small><input id="ar-note" placeholder="可空"></label>
+      <div class="rowline" style="margin-top:10px"><button class="btn p" data-act="arc-add">加进归档</button></div></div>
+    ${ARCH_SRC}`;
+};
+
+V.files=()=>{
+  const c=S.files.map(f=>`<div class="item"><div class="h"><div class="n">${esc(f.name)}</div><span class="tag ${f.url?'t-blue':'t-gray'}">${esc(f.status)}</span></div>
+    <div class="meta">${esc(f.url||'未查到地址')}</div><div class="nx">${esc(f.src||'')}</div>
+    ${f.url?`<div class="rowline" style="margin-top:9px"><a class="btn s" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">打开 ↗</a></div>`:''}</div>`).join('');
+  return `<div class="banner">文件入口示例数据，可增删改。</div>${c}`;
+};
+
+V.rules=()=>{
+  const gates=S.gates.map(g=>`<div class="item"><div class="h"><div class="n">${esc(g.label)}</div>
+    <span class="tag ${g.enabled?'t-bad':'t-ok'}">${g.enabled?'打开·等你确认':'关闭·自动'}</span></div>
+    <div class="meta">${esc(g.description)}</div>
+    <div class="rowline" style="margin-top:9px"><button class="btn s" data-act="gate" data-id="${g.id}">切成${g.enabled?'自动':'等确认'}</button></div></div>`).join('');
+  const rs=S.rules.map(r=>`<div class="item"><div class="n">${esc(r.title)}</div><div class="nx">${esc(r.body)}</div>
+    <div class="meta">来源：${esc(r.src||'—')}</div></div>`).join('');
+  return `<div class="sec">AGENTS 要点</div>${rs}
+    <div class="sec">五个关口（改了就真的生效，存在云端）</div>${gates}
+    <div class="card" style="margin-top:12px"><h3>数据放在哪 / 谁维护</h3>
+      <div class="meta">数据文件：服务器上的 <code>data/state.json</code>（原子写 + 每小时备份留 24 份）。</div></div>`;
+};
+
+/* ---------- 通用编辑 / 删除 ---------- */
+const ACC_ST=['未验证','待迁移','待确认','待注册','已核实','可用','使用中','仅备用','已连接','待录入','暂停','停用'];
+const EDIT_SPEC={
+  queue:{t:'派活条目',f:[['task','标题（干什么）'],['who','负责工具 / 人'],['state','状态',Q_STATES],['verify','核实结论（卡住时填）',Q_VERIFY],['date','更新日期'],['blocker','备注 / 卡点'],['evidence','依据'],['origin','来源']]},
+  projects:{t:'项目',f:[['name','名称'],['status','状态',['待办','进行中','等待','卡住','暂停','已完成','未核实','待结果']],['due','截止日','date'],['next','下一步'],['src','来源']]},
+  tools:{t:'AI 工具',f:[['name','工具名'],['status','状态',['能派活','待配','卡住','暂停']],['quota','额度'],['note','备注']]},
+  devices:{t:'设备 / 节点',f:[['name','名称'],['status','状态',['运行中','在线','可用','未核实','未查到','暂停','过期']],['expires','到期日','date'],['evidence','证据'],['note','备注']]},
+  quotas:{t:'额度池',f:[['name','名称'],['quota','额度'],['status','状态',['可用','待配','卡住','未核实','过期']],['expires_at','到期日','date'],['note','备注']]},
+  mailboxes:{t:'邮箱台账',f:[['name','名称'],['addr','邮箱地址'],['url','入口网址'],['status','状态']]},
+  accounts:{t:'账号库',f:[['site','站点'],['identifier','标识（邮箱 / UID / 手机）'],['custody','保管位置'],['status','状态',ACC_ST],['login','登录入口（网址，可空）'],['note','备注']]},
+  accountLinks:{t:'平台直达',f:[['status','状态'],['note','备注'],['followers','粉丝数（数字）']]},
+  archiveItems:{t:'归档条目',f:[['title','标题'],['group','主题'],['caliber','口径'],['note','备注']]},
+  proxies:{t:'我的代理',f:[['label','标签'],['host','地址'],['port','端口'],['country','国家 / 地区'],['status','状态',['未验证','可用','失效']],['note','备注']]},
+};
+let ED=null, DL=null;
+function arrOf(coll){ return coll==='archiveItems'?(S.archive.items||[]):(S[coll]||[]) }
+function itemTitle(coll,id){
+  const a=arrOf(coll).find(x=>String(x.id)===String(id));
+  if(!a) return '';
+  return a.name||a.title||a.platform||a.site||a.host||a.label||a.addr||('#'+id);
+}
+function emOpen(coll,id){
+  const sp=EDIT_SPEC[coll]; if(!sp) return;
+  const item=arrOf(coll).find(x=>String(x.id)===String(id)); if(!item) return toast('条目不存在');
+  ED={coll,id:item.id};
+  document.getElementById('emtitle').textContent='编辑 · '+sp.t+' #'+item.id;
+  document.getElementById('emfields').innerHTML=sp.f.map(([k,label,extra])=>{
+    const v=item[k]==null?'':String(item[k]);
+    if(Array.isArray(extra)) return `<label><small>${esc(label)}</small><select id="em-${k}">${(extra.includes(v)?extra:[v,...extra]).map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+    const type=extra==='date'?'text':'text';
+    return `<label><small>${esc(label)}</small><input id="em-${k}" type="${type}" value="${esc(v)}"></label>`;
+  }).join('');
+  document.getElementById('emask').classList.add('on');
+}
+async function emSave(){
+  if(!ED) return;
+  const sp=EDIT_SPEC[ED.coll], patch={};
+  sp.f.forEach(([k])=>{ const el=document.getElementById('em-'+k); if(el) patch[k]=el.value });
+  if(ED.coll==='accountLinks'&&patch.followers!=='') patch.followers=Number(patch.followers)||0;
+  const r=await api('update',{coll:ED.coll,id:ED.id,patch});
+  if(r&&r.ok===false){toast(r.error||'没保存成功');return}
+  document.getElementById('emask').classList.remove('on'); ED=null; toast('已保存'); await reload();
+}
+function dlOpen(coll,id){
+  DL={coll,id};
+  document.getElementById('dmtext').innerHTML='要删掉「<b>'+esc(itemTitle(coll,id))+'</b>」这条吗？删了就是删了，刷新也回不来（账号库/归档删掉后条目数会同步减）。';
+  document.getElementById('dmask').classList.add('on');
+}
+async function dlYes(){
+  if(!DL) return;
+  const r=await api('remove',{coll:DL.coll,id:DL.id});
+  if(r&&r.ok===false){toast(r.error||'没删成');return}
+  document.getElementById('dmask').classList.remove('on'); DL=null; toast('已删除'); await reload();
+}
+
+function render(){
+  const nav=MODULES.map(([id,label,icon])=>`<a href="#/${id}" class="${view===id?'on':''}"><b>${icon}</b>${label}</a>`).join('');
+  document.getElementById('nav').innerHTML=nav+'<a href="javascript:void(0)" class="lo" data-act="logout">退出登录</a>';
+  document.getElementById('sheetnav').innerHTML=MODULES.map(([id,label,icon])=>`<a href="#/${id}" onclick="toggleSheet(false)">${icon} ${label}</a>`).join('');
+  document.getElementById('bnav').innerHTML=[['dash','总览','▦'],['projects','台账','▤'],['tools','AI 池','✦'],['accounts','账号','◎']]
+    .map(([id,l,i])=>`<a href="#/${id}" class="${view===id?'on':''}"><i>${i}</i>${l}</a>`).join('')
+    +`<a href="javascript:void(0)" onclick="toggleSheet(true)"><i>☰</i>更多</a>`;
+  const m=MODULES.find(x=>x[0]===view)||MODULES[0];
+  document.getElementById('vtitle').textContent=m[1];
+  document.getElementById('vsub').textContent=(view==='apc'?'AgentPeerChat v0.1.28 · 实例直连 + 连接器/Skill 市场':view==='home'?'家宽优选（可选模块）':(view==='queue'?'手动维护':'手动维护 · 无实时接入'));
+  document.getElementById('view').innerHTML=V[view]();
+  if(view==='tools'){const q=document.getElementById('toolq'); if(q){q.addEventListener('input',e=>{F.q=e.target.value;const p=e.target.selectionStart;render();const n=document.getElementById('toolq');n.focus();n.setSelectionRange(p,p)})}}
+  const bind=(id,key)=>{const q=document.getElementById(id); if(!q) return;
+    q.addEventListener('input',e=>{const p=e.target.selectionStart; F[key]=e.target.value; render();
+      const n=document.getElementById(id); if(n){n.focus(); try{n.setSelectionRange(p,p)}catch(x){}}})};
+  if(view==='accounts') bind('accq','accq');
+  if(view==='archive') bind('arcq','arcq');
+}
+function toggleSheet(on){document.getElementById('sheet').classList.toggle('on',on)}
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-act]');
+  if(!t) return;
+  const act=t.dataset.act;
+  if(act==='proj-filter'){F.proj=t.dataset.v;if(F.proj===ACTIVE_PROJECT_FILTER){location.hash='#/projects';return}render();return}
+  if(act==='tool-filter'){F.tools=t.dataset.v;render();return}
+  if(act==='proj-add'){
+    const name=document.getElementById('np-name').value.trim();
+    if(!name) return toast('名称不能空');
+    const r=await api('add',{coll:'projects',item:{name,status:'待办',due:document.getElementById('np-due').value,next:document.getElementById('np-next').value.trim(),src:'手工新增'}});
+    if(r.ok){toast('已加入台账');await reload()}
+    return;
+  }
+  if(act==='queue-add'){
+    const g=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
+    const task=g('nq-task'), who=g('nq-who');
+    if(!task||!who) return toast('派给谁、干什么都要填');
+    const r=await api('add',{coll:'queue',item:{task,who,state:g('nq-state')||'进行中',verify:g('nq-verify'),
+      date:g('nq-date')||new Date().toISOString().slice(0,10),blocker:g('nq-blocker'),evidence:'',origin:'手工新增'}});
+    if(r.ok){toast('已入队');await reload()}
+    return;
+  }
+  if(act==='fin-add'){
+    const name=document.getElementById('nf-name').value.trim();
+    if(!name) return toast('名称不能空');
+    const amt=document.getElementById('nf-amount').value;
+    const r=await api('add',{coll:'finance',item:{kind:document.getElementById('nf-kind').value,name,amount:amt===''?null:Number(amt),status:document.getElementById('nf-kind').value==='支出'?'已记录':'已到账',src:'手工新增'}});
+    if(r.ok){toast('已记账');await reload()}
+    return;
+  }
+  if(act==='arch-import'){
+    const raw=document.getElementById('arch-json').value.trim();
+    if(!raw) return toast('先把 JSON 粘进来');
+    let payload; try{payload=JSON.parse(raw)}catch(err){return toast('JSON 解析失败：'+err.message)}
+    const r=await api('importArchive',{payload});
+    if(r.ok){toast(`导入 ${r.data.added} 条，现在共 ${r.data.total} 条`);await reload()}
+    return;
+  }
+  if(act==='arch-tpl'){
+    const tpl=JSON.stringify([{theme:'选题',title:'示例标题',url:'https://example.com',summary:'一句话摘要',attachments:3}],null,1);
+    document.getElementById('arch-json').value=tpl;
+    try{await navigator.clipboard.writeText(tpl);toast('模板已复制')}catch(err){toast('模板已填进输入框')}
+    return;
+  }
+  if(act==='arch-clear'){
+    if(!confirm('清空归档条目？主题框架会保留。')) return;
+    const r=await api('clearArchive',{}); if(r.ok){toast('已清空');await reload()} return;
+  }
+  if(act==='gate'){
+    const g=S.gates.find(x=>String(x.id)===t.dataset.id);
+    const r=await api('update',{coll:'gates',id:g.id,patch:{enabled:g.enabled?0:1}});
+    if(r.ok){toast(g.enabled?'已切成自动':'已切成等你确认');await reload()} return;
+  }
+  if(act==='check-links'){
+    const ids=['douyin_shop','taobao_seller','xianyu','xhs_creator','buyin','pdd_goods'];
+    const urls=ids.map(id=>(catById(id)||{}).url).filter(Boolean);
+    document.getElementById('linkres').innerHTML='<div class="muted">正在从云端发请求…</div>';
+    const r=await api('linkCheck',{urls});
+    if(!r.ok) return;
+    document.getElementById('linkres').innerHTML=r.data.map(x=>
+      `<div class="item"><div class="h"><div class="n" style="font-size:13px">${esc(x.finalUrl)}</div>
+       <span class="tag ${x.status===200?'t-ok':x.status?'t-warn':'t-bad'}">${x.status||'连接失败'}</span></div>
+       <div class="meta">${x.title?esc(x.title)+' · ':''}${x.ms}ms${x.error?' · '+esc(x.error):''}</div>
+       <div class="meta">原文：${esc(x.url)}</div></div>`).join('');
+    return;
+  }
+  if(act==='prod-add'){
+    const title=document.getElementById('npr-title').value.trim();
+    if(!title) return toast('标题不能空');
+    const price=document.getElementById('npr-price').value;
+    const r=await api('add',{coll:'products',item:{title,platform:document.getElementById('npr-plat').value.trim(),price:price===''?null:Number(price),status:document.getElementById('npr-status').value,stock:1,note:'手工新增'}});
+    if(r.ok){toast('商品已加入');await reload()} return;
+  }
+  if(act==='cmt-reply'){
+    const c=S.comments.find(x=>String(x.id)===t.dataset.id);
+    const text=prompt('回复内容',c.reply||'');
+    if(text==null) return;
+    const r=await api('update',{coll:'comments',id:c.id,patch:{reply:text,status:'已回复'}});
+    if(r.ok){toast('回复已存');await reload()} return;
+  }
+  if(act==='probe'){
+    document.getElementById('proberes').innerHTML='<div class="muted">正在连服务器 22 / 443…</div>';
+    const r=await api('vpsProbe',{host:location.hostname,ports:[22,443]});
+    if(!r.ok) return;
+    document.getElementById('proberes').innerHTML='<div class="stat">'+r.data.map(x=>
+      `<div>${x.port} 端口：<b style="color:${x.open?'#7ee2a8':'#ff9a9a'}">${x.open?'开':'不通'}</b> ${x.banner?' · '+esc(x.banner):(x.error?' · '+esc(x.error):'')}</div>`).join('')+'</div>';
+    return;
+  }
+});
+document.addEventListener('change',async e=>{
+  const t=e.target.closest('[data-act]');
+  if(!t) return;
+  if(t.dataset.act==='acc-cu'){F.acccu=t.value;render();return}
+  if(t.dataset.act==='prod-status'){
+    const r=await api('update',{coll:'products',id:t.dataset.id,patch:{status:t.value}});
+    if(r.ok){toast('商品状态改成 '+t.value);await reload()} return;
+  }
+  if(t.dataset.act==='proj-status'){
+    const r=await api('update',{coll:'projects',id:t.dataset.id,patch:{status:t.value}});
+    if(r.ok){toast('状态改成 '+t.value);await reload()}
+  }
+});
+/* ================= 家宽优选（前端模块；后端未部署时诚实显示「未连接」） ================= */
+const HK_STORE='opc_hk_cfg_v1';
+const HK={
+  open:['01'], modal:false, conn:{state:'off',msg:'未连接'},
+  lastCheck:'', log:[], proxies:[], results:[], parsed:null,
+  set:{vps:'',token:''},
+  cfg:{country:'美国',region:'',carrier:'',native:true,proto:'socks5',pfrom:'',pto:'',auth:'用户名密码',
+       count:20,conc:4,site:'ipinfo.io',timeout:3000,retry:2,minScore:60,maxPurity:25,maxLatency:180,
+       pick:10,format:'clash',autoCopy:true,autoAdd:true}
+};
+function hkTime(){const d=new Date();const p=n=>String(n).padStart(2,'0');return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+function hkLoad(){try{const j=JSON.parse(localStorage.getItem(HK_STORE)||'{}');HK.set.vps=String(j.vps||'');HK.set.token=String(j.token||'')}catch(e){}}
+function hkSave(){try{localStorage.setItem(HK_STORE,JSON.stringify({vps:HK.set.vps,token:HK.set.token,savedAt:new Date().toISOString()}))}catch(e){}}
+function hkMask(t){t=String(t||'');if(!t)return '未配置';return t.length<=4?'••••':'••••••••'+t.slice(-4)}
+function hkHost(u){u=String(u||'').trim();if(!u)return '未配置';try{return new URL(u).host}catch(e){return u.slice(0,42)+(u.length>42?'…':'')}}
+function hkLog(lv,msg){
+  const line={t:hkTime(),lv:lv,lv2:lv,msg:String(msg)};
+  HK.log.push(line); if(HK.log.length>200)HK.log.shift();
+  const box=document.getElementById('k-logc');
+  if(box){const d=document.createElement('div');d.className='k-logline '+lv;
+    d.innerHTML='<span class="k-tm">'+line.t+'</span><span class="k-msg">'+esc(line.msg)+'</span>';
+    const e=box.querySelector('.k-logempty'); if(e)e.remove();
+    box.appendChild(d); box.scrollTop=box.scrollHeight;}
+}
+function hkLogNeed(){return 0}
+function hkPxFromState(){
+  const arr=(S&&S.proxies)||[];
+  HK.proxies=arr.map(p=>({id:p.id,host:p.host,port:p.port||'',region:p.country||'',
+    carrier:p.label||'',state:p.status||'未验证',src:p.note||'手工登记'}));
+}
+function hkSeed(){
+  hkLoad();
+  hkPxFromState();
+  hkLog('info','家宽优选模块加载');
+  hkLog('warn','家宽优选后端未部署（可选模块），连接状态：未连接');
+  hkLog('info','结果区为空态；未收到后端数据前不显示任何 IP，也不显示示例地址当结果');
+}
+function hkSyncStat(){
+  const p=document.getElementById('k-connpill');
+  if(p){p.className='k-pill '+(HK.conn.state==='on'?'on':HK.conn.state==='wait'?'wait':'off');
+    p.innerHTML='<i></i>后端'+(HK.conn.state==='on'?'已连接':HK.conn.msg||'未连接');}
+  const t=document.getElementById('k-lastcheck'); if(t)t.textContent=HK.lastCheck||'未检测';
+  const c=document.getElementById('k-rescount'); if(c)c.textContent=HK.results.length+' 条';
+}
+async function hkConn(){
+  const url=(HK.set.vps||'').trim().replace(/\/+$/,'');
+  HK.lastCheck=hkTime(); hkSyncStat();
+  if(!url){HK.conn={state:'off',msg:'未连接'};hkLog('warn','设置里没有 VPS 地址，后端无从检测；结果区保持空态');hkSyncStat();return}
+  if(!HK.set.token){hkLog('warn','VPS 地址已填但令牌为空，先按未连接处理')}
+  HK.conn={state:'wait',msg:'连接中'};hkSyncStat();
+  hkLog('info','向 '+url+' 发起健康检查…');
+  try{
+    const r=await fetch(url+'/api/health',{headers:HK.set.token?{'x-opc-token':HK.set.token}:{},mode:'cors'});
+    if(r.ok){HK.conn={state:'on',msg:'已连接'};hkLog('ok','后端响应 HTTP '+r.status+'，已连接')}
+    else {HK.conn={state:'off',msg:'未连接（HTTP '+r.status+'）'};hkLog('err','后端返回 HTTP '+r.status+'，按未连接处理')}
+  }catch(err){
+    HK.conn={state:'off',msg:'未连接（连不上）'};
+    hkLog('err','连接失败：'+((err&&err.message)||'network error')+'，这就是「未连接」的依据');
+  }
+  HK.lastCheck=hkTime();hkSyncStat();
+}
+const HK_PLACE=['上海','北京','深圳','广州','杭州','成都','重庆','南京','武汉','西安','苏州','天津','香港','台湾','台北','新加坡','日本','东京','大阪','韩国','首尔','美国','洛杉矶','圣何塞','纽约','西雅图','英国','伦敦','德国','法兰克福','法国','巴黎','加拿大','多伦多','澳大利亚','悉尼','荷兰','阿姆斯特丹'];
+const HK_CARRIER=['AT&T','Verizon','T-Mobile','Comcast','Spectrum','Cox','NTT','KDDI','SoftBank','SK Broadband','LG U+','Vodafone','Orange','Deutsche Telekom','电信','联通','移动','广电'];
+const HK_COUNTRY={'上海':'中国内地','北京':'中国内地','深圳':'中国内地','广州':'中国内地','杭州':'中国内地','成都':'中国内地','重庆':'中国内地','南京':'中国内地','武汉':'中国内地','西安':'中国内地','苏州':'中国内地','天津':'中国内地','美国':'美国','洛杉矶':'美国','圣何塞':'美国','纽约':'美国','西雅图':'美国','日本':'日本','东京':'日本','大阪':'日本','香港':'香港','台湾':'台湾','台北':'台湾','新加坡':'新加坡','韩国':'韩国','首尔':'韩国','英国':'英国','伦敦':'英国','德国':'德国','法兰克福':'德国','法国':'法国','巴黎':'法国','加拿大':'加拿大','多伦多':'加拿大','澳大利亚':'澳大利亚','悉尼':'澳大利亚','荷兰':'荷兰','阿姆斯特丹':'荷兰'};
+function hkParse(txt){
+  const s=String(txt||'').trim(); const out=[]; const hit={};
+  if(!s) return {items:[],empty:true};
+  const add=(k,v)=>{out.push({k:k,v:v});hit[k]=v};
+  let m=s.match(/(\d+)\s*(?:条|个|台|只)/); if(m) add('数量',m[1]+' 条');
+  const place=HK_PLACE.find(p=>s.includes(p)); if(place){add('地区',place); const cn=HK_COUNTRY[place]; if(cn) add('国家',cn)}
+  const car=HK_CARRIER.find(c=>s.toLowerCase().includes(c.toLowerCase())); if(car) add('运营商',car);
+  m=s.match(/(?:延迟|ping)[^\d\n]{0,4}(?:低于|小于|<|≤)?\s*(\d+)\s*(?:ms|毫秒)/i)||s.match(/(?:延迟|ping)\s*(?:低于|小于|<|≤)\s*(\d+)/i);
+  if(m) add('延迟上限',m[1]+' ms');
+  else if(/低延迟|延迟低/.test(s)) add('延迟上限','≤ 120 ms（低延迟）');
+  m=s.match(/(?:纯净度?|纯净)[^\d]{0,6}(\d+)/); if(m) add('纯净度上限',m[1]);
+  const pr=/(socks5|socks|https|http|vmess|trojan|vless|shadowsocks|ss)/i.exec(s); if(pr) add('协议',pr[1].toLowerCase());
+  const fm=/(clash|flclash|小火箭|shadowrocket|订阅|v2ray|json|uri)/i.exec(s); if(fm) add('输出格式',fm[1]);
+  if(/原生|home\s*ip|住宅/i.test(s)) add('要求','原生住宅 IP');
+  if(/干净|纯净|不黑/i.test(s)&&!hit['纯净度上限']) add('要求','纯净度优先');
+  return {items:out,empty:false};
+}
+function hkApply(order){
+  const c=HK.cfg;
+  for(const it of order.items){
+    if(it.k==='数量') c.count=Number(String(it.v).replace(/\D/g,''))||c.count;
+    if(it.k==='地区') c.region=it.v;
+    if(it.k==='国家') c.country=it.v;
+    if(it.k==='运营商') c.carrier=it.v;
+    if(it.k==='延迟上限') c.maxLatency=Number(String(it.v).replace(/\D/g,''))||c.maxLatency;
+    if(it.k==='纯净度上限') c.maxPurity=Number(String(it.v).replace(/\D/g,''))||c.maxPurity;
+    if(it.k==='协议') c.proto=it.v;
+    if(it.k==='输出格式'){const v=it.v.toLowerCase(); c.format=v==='小火箭'||v==='shadowrocket'?'uri':v}
+  }
+}
+function hkCopyDone(txt,btn){
+  if(btn){btn.classList.add('copied');btn.textContent='已复制';setTimeout(()=>{btn.classList.remove('copied');btn.textContent='复制'},1600)}
+  hkLog('ok','已复制：'+txt);
+}
+function hkCopyFallback(txt){
+  try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');document.body.removeChild(ta);return ok}catch(e){return false}
+}
+function hkCopy(txt,btn){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>hkCopyDone(txt,btn))
+      .catch(()=>{ if(hkCopyFallback(txt)) hkCopyDone(txt,btn); else hkLog('err','复制失败：浏览器不给剪贴板权限，请长按/右键手动复制') });
+  } else if(hkCopyFallback(txt)) hkCopyDone(txt,btn);
+  else hkLog('err','复制失败：这个浏览器不支持，请手动复制');
+}
+function hkSum(k){
+  const c=HK.cfg;
+  if(k==='01') return [c.country,c.region,c.carrier,c.native?'原生':''].filter(Boolean).join(' · ')||'未设置';
+  if(k==='02') return c.proto+' · 端口 '+(c.pfrom||c.pto?(c.pfrom||'?')+'-'+(c.pto||'?'):'自动');
+  if(k==='03') return '目标 '+c.count+' 条 · 并发 '+c.conc;
+  if(k==='04') return c.site+' · '+c.timeout+'ms';
+  if(k==='05') return '分≥'+c.minScore+' · 净≤'+c.maxPurity+' · '+c.maxLatency+'ms';
+  if(k==='06') return c.format+' · 展示 '+c.pick+' 条';
+  return '';
+}
+/* ---- 家宽优选视图 ---- */
+function hkFld(label,inner){return '<div class="k-fld"><span class="k-f">'+esc(label)+'</span>'+inner+'</div>'}
+function hkInp(key,type,val){return '<input class="k-inp" type="'+(type||'text')+'" data-hk="'+key+'" value="'+esc(val==null?'':val)+'">'}
+function hkSel(key,opts,val){return '<select class="k-inp" data-hk="'+key+'">'+opts.map(o=>'<option value="'+esc(o)+'"'+(o===val?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>'}
+function hkSec(k,no,title,body){
+  const open=HK.open.includes(k);
+  return '<div class="k-sec'+(open?'':' col')+'">'
+    +'<div class="k-hd" data-act="hk-sec" data-k="'+k+'" role="button" tabindex="0" aria-expanded="'+open+'">'
+    +'<span class="k-num">'+no+'</span><span class="k-title">'+esc(title)+'</span>'
+    +'<span class="k-sum" id="k-sum-'+k+'">'+esc(hkSum(k))+'</span><span class="k-chev">▼</span></div>'
+    +'<div class="k-bd">'+body+'</div></div>';
+}
+V.home=()=>{ hkPxFromState();
+  const c=HK.cfg;
+  const o=HK.parsed;
+  const connPill='<span class="k-pill '+(HK.conn.state==='on'?'on':HK.conn.state==='wait'?'wait':'off')+'" id="k-connpill"><i></i>后端'+(HK.conn.state==='on'?'已连接':(HK.conn.msg||'未连接'))+'</span>';
+  const chips=(o&&o.items&&o.items.length)?o.items.map(it=>'<span class="k-chip"><b>'+esc(it.k)+'</b>'+esc(it.v)+'</span>').join('')
+      :(o&&o.empty===false?'<span class="k-chip gray">未识别到参数，换个说法试试</span>':'<span class="k-chip gray">还没输入 · 解析结果会出现在这里</span>');
+  const logBody=HK.log.length?HK.log.map(l=>'<div class="k-logline '+l.lv+'"><span class="k-tm">'+l.t+'</span><span class="k-msg">'+esc(l.msg)+'</span></div>').join('')
+      :'<div class="k-logempty">暂无日志</div>';
+  const px=HK.proxies.length?HK.proxies.map((p,i)=>'<div class="k-px">'
+      +'<div class="k-pxmain"><div class="k-pxip">'+esc(p.host)+':'+esc(p.port)+'</div>'
+      +'<div class="k-pxmeta">'+esc([p.region,p.carrier].filter(Boolean).join(' · ')||'未填地区')+' · 来源 '+esc(p.src||'手工登记')
+      +' · <span class="k-badge '+(p.state==='可用'?'':p.state==='失效'?'bad':'gray')+'">'+esc(p.state||'未验证')+'</span></div></div>'
+      +'<div class="k-pxact">'
+      +'<button class="k-btn s" data-act="hk-px-copy" data-i="'+i+'">复制</button>'
+      +'<button class="k-btn s" data-act="hk-px-mark" data-i="'+i+'" data-v="'+(p.state==='可用'?'未验证':'可用')+'">'+(p.state==='可用'?'取消可用':'标可用')+'</button>'
+      +'<button class="k-btn s" data-act="hk-px-mark" data-i="'+i+'" data-v="失效">标失效</button>'
+      +'<button class="k-btn s" data-edit="proxies:'+p.id+'">改</button>'
+      +'<button class="k-btn s" data-act="hk-px-del" data-i="'+i+'">删</button>'
+      +'</div></div>').join(''):'';
+  return '<div class="jku">'
+  /* 状态条 */
+  +'<div class="k-stat">'+connPill
+  +'<span class="k-pill"><i></i>上次检测 <b id="k-lastcheck" style="font-weight:650">'+esc(HK.lastCheck||'未检测')+'</b></span>'
+  +'<span class="k-pill"><i></i>'+esc(hkHost(HK.set.vps))+'</span>'
+  +'<span class="k-pill"><i></i>结果 <b id="k-rescount" style="font-weight:650">'+HK.results.length+' 条</b></span>'
+  +'<span class="k-spacer"><button class="k-btn s" data-act="hk-conn">检测连接</button>'
+  +'<button class="k-btn s p" data-act="hk-set-open">设置</button></span></div>'
+  /* 一句话下单 */
+  +'<div class="k-card" style="margin-bottom:12px"><div class="k-body">'
+  +'<div class="k-h">一句话下单 <span class="k-sub">说人话，右边出结构化条件</span></div>'
+  +'<div class="k-row" style="grid-template-columns:1fr;gap:8px">'
+  +'<input class="k-inp" id="k-order" placeholder="例：上海电信 20 条 低延迟 纯净度 25 以内 socks5" value="'+esc(HK.orderInput||'')+'">'
+  +'</div>'
+  +'<div class="k-acts" style="margin-top:9px">'
+  +'<button class="k-btn p" data-act="hk-parse">解析</button>'
+  +'<button class="k-btn" data-act="hk-apply"'+(o&&o.items&&o.items.length?'':' disabled')+'>填进配置区</button>'
+  +'<button class="k-btn" data-act="hk-order-clear">清空</button></div>'
+  +'<div class="k-chips" id="k-order-chips">'+chips+'</div>'
+  +'<div class="k-hint">解析只在前端做，不发任何请求。关键词认得：城市/国家、运营商、数量、延迟、纯净度、协议、输出格式。</div>'
+  +'</div></div>'
+  /* 六个折叠配置区 */
+  +'<div class="k-h" style="margin:16px 2px 8px">筛选配置 <span class="k-sub">01–06，点标题展开收起</span></div>'
+  +hkSec('01','01','地区与运营商',
+     '<div class="k-row">'+hkFld('国家 / 地区',hkSel('country',['美国','日本','新加坡','香港','台湾','韩国','英国','德国','法国','加拿大','澳大利亚','荷兰','中国内地'],c.country))
+     +hkFld('省 / 州（可空）',hkInp('region','text',c.region))+'</div>'
+     +'<div class="k-row">'+hkFld('运营商（可空）',hkInp('carrier','text',c.carrier))
+     +hkFld('要求原生住宅 IP','<select class="k-inp" data-hk="native"><option value="1"'+(c.native?' selected':'')+'>是</option><option value="0"'+(c.native?'':' selected')+'>否</option></select>')+'</div>'
+     +'<div class="k-hint">地区决定出口落在哪；运营商留空 = 不限。</div>')
+  +hkSec('02','02','协议与端口',
+     '<div class="k-row">'+hkFld('出口协议',hkSel('proto',['socks5','http','https','vmess','vless','trojan','ss'],c.proto))
+     +hkFld('认证方式',hkSel('auth',['用户名密码','IP 白名单','无'],c.auth))+'</div>'
+     +'<div class="k-row">'+hkFld('端口起（可空）',hkInp('pfrom','number',c.pfrom))+hkFld('端口止（可空）',hkInp('pto','number',c.pto))+'</div>'
+     +'<div class="k-hint">端口留空 = 后端自动分配；填了就只接受这个区间。</div>')
+  +hkSec('03','03','数量与并发',
+     '<div class="k-row">'+hkFld('目标条数',hkInp('count','number',c.count))+hkFld('并发数',hkInp('conc','number',c.conc))+'</div>'
+     +'<div class="k-hint">并发越高越快，但免费账号每分钟建代理次数有限，建议 3–5。</div>')
+  +hkSec('04','04','检测与超时',
+     '<div class="k-row">'+hkFld('检测站点',hkSel('site',['ipinfo.io','ip-api.com','cloudflare.com/cdn-cgi/trace'],c.site))
+     +hkFld('超时（毫秒）',hkInp('timeout','number',c.timeout))+'</div>'
+     +'<div class="k-row">'+hkFld('失败重试',hkInp('retry','number',c.retry))+'</div>'
+     +'<div class="k-hint">超时太短会把慢但可用的 IP 误杀；默认 3000ms。</div>')
+  +hkSec('05','05','质量门槛',
+     '<div class="k-row r3">'+hkFld('最低分',hkInp('minScore','number',c.minScore))+hkFld('纯净度上限',hkInp('maxPurity','number',c.maxPurity))+hkFld('延迟上限 ms',hkInp('maxLatency','number',c.maxLatency))+'</div>'
+     +'<div class="k-hint">不达标的直接丢弃换下一个，日志里会写丢弃原因。</div>')
+  +hkSec('06','06','输出与保存',
+     '<div class="k-row">'+hkFld('结果展示条数',hkInp('pick','number',c.pick))
+     +hkFld('输出格式',hkSel('format',['clash','uri','json'],c.format))+'</div>'
+     +'<div class="k-row">'+hkFld('自动复制到剪贴板','<select class="k-inp" data-hk="autoCopy"><option value="1"'+(c.autoCopy?' selected':'')+'>是</option><option value="0"'+(c.autoCopy?'':' selected')+'>否</option></select>')
+     +hkFld('自动加入我的代理','<select class="k-inp" data-hk="autoAdd"><option value="1"'+(c.autoAdd?' selected':'')+'>是</option><option value="0"'+(c.autoAdd?'':' selected')+'>否</option></select>')+'</div>'
+     +'<div class="k-hint">这些只是本页参数，真正执行要等后端接上。</div>')
+  /* 结果区 */
+  +'<div class="k-h" style="margin:16px 2px 8px">筛选结果 <span class="k-sub">只有后端返回才出现，不含示例</span></div>'
+  +(HK.results.length?HK.results.map(()=>'').join('')
+    :'<div class="k-empty"><b>后端未连接</b>，暂无真实数据<br><span class="k-mini">家宽优选为可选模块，后端未部署时这里为空，不填示例地址冒充结果。</span></div>')
+  +'<div class="k-acts" style="margin-top:10px"><button class="k-btn" data-act="hk-fetch">从后端拉取结果</button>'
+  +'<button class="k-btn" data-act="hk-conn">检查连接</button></div>'
+  /* 样式预览（明确非真实） */
+  +'<div class="k-h" style="margin:18px 2px 8px">样式预览 <span class="k-sub">静态卡片，不是结果</span></div>'
+  +'<div class="k-demo" style="border-radius:18px;padding:12px">'
+  +'<div class="k-res" style="margin:0"><div class="k-ipline"><span class="k-ip">192.0.2.1</span><span class="k-port">:1080</span><span class="k-cc">US</span>'
+  +'<span class="k-badge" style="margin-left:auto">示例</span></div>'
+  +'<div class="k-where">美国 · 加州 · 示例运营商 <span class="k-badge gray">延迟 000ms</span></div>'
+  +'<div class="k-barwrap"><div class="k-bar"><span class="k-mark" style="left:88%"></span></div>'
+  +'<div class="k-bartk"><span>0 差</span><span>50 一般</span><span>100 好</span></div></div>'
+  +'<div class="k-where" style="margin-top:10px"><span class="k-score"><b>88</b><span>分</span></span>'
+  +'<span class="k-badge">示例徽章</span></div></div>'
+  +'<div class="k-hint" style="margin-top:8px"><span class="k-demoflag">示例样式预览 · 非真实 IP · 不计入结果</span> '
+  +'192.0.2.x 是 RFC 5737 保留给文档用的地址段，不代表任何真实机器。</div></div>'
+  /* 运行日志 */
+  +'<div class="k-logs'+(HK.logCol?' col':'')+'" id="k-logs"><div class="k-logh"><span>运行日志</span>'
+  +'<span class="k-badge gray">'+HK.log.length+' 行</span>'
+  +'<span class="k-spacer"><button class="k-btn s" data-act="hk-log-toggle">'+(HK.logCol?'展开':'收起')+'</button>'
+  +'<button class="k-btn s" data-act="hk-log-clear">清空</button></span></div>'
+  +'<div class="k-logc" id="k-logc">'+logBody+'</div></div>'
+  /* 我的代理 */
+  +'<div class="k-h" style="margin:18px 2px 8px">我的代理 <span class="k-sub">存在服务端、可改可删、刷新还在</span></div>'
+  +(px||'<div class="k-empty">还没有代理<br><span class="k-mini">后端接上以后，筛选合格的 IP 会自动进这里；现在可以手工登记一条，自己核对来源。</span></div>')
+  +'<div class="k-card" style="margin-top:10px"><div class="k-body">'
+  +'<div class="k-h" style="font-size:12.5px">手工登记 <span class="k-sub">保存到服务端，只存标签/地址/端口/地区，不存账号密码</span></div>'
+  +'<div class="k-row"><div class="k-fld"><span class="k-f">地址</span><input class="k-inp" id="k-px-host" placeholder="主机名或 IP"></div>'
+  +'<div class="k-fld"><span class="k-f">端口</span><input class="k-inp" id="k-px-port" placeholder="1080"></div></div>'
+  +'<div class="k-row"><div class="k-fld"><span class="k-f">地区</span><input class="k-inp" id="k-px-region" placeholder="可空"></div>'
+  +'<div class="k-fld"><span class="k-f">运营商</span><input class="k-inp" id="k-px-carrier" placeholder="可空"></div></div>'
+  +'<div class="k-acts"><button class="k-btn p" data-act="hk-px-add">登记到我的代理</button></div>'
+  +'</div></div>'
+  /* 设置弹窗 */
+  +'<div class="k-modal'+(HK.modal?' on':'')+'" id="k-modal"><div class="k-sheet">'
+  +'<h3>设置 · 后端连接</h3>'
+  +'<div class="k-sh">填你 VPS 上 urfilter 的地址和令牌。两项<b>只存在这台浏览器</b>（localStorage），不发往任何第三方、不写日志、令牌打码显示。现在留空也没关系，页面会一直诚实显示「未连接」。</div>'
+  +'<div class="k-fld"><span class="k-f">VPS 地址</span><input class="k-inp" id="k-set-vps" placeholder="https://你的设备名.xxx.ts.net:8443" value="'+esc(HK.set.vps)+'"></div>'
+  +'<div class="k-fld"><span class="k-f">令牌</span><input class="k-inp k-secret" id="k-set-token" type="text" placeholder="粘贴令牌（不会明文显示）" value="'+esc(HK.set.token)+'"></div>'
+  +'<div class="k-hint">当前已存：'+esc(hkHost(HK.set.vps))+' · 令牌 '+esc(hkMask(HK.set.token))+'</div>'
+  +'<div class="k-acts" style="margin-top:12px"><button class="k-btn p" data-act="hk-set-save">保存</button>'
+  +'<button class="k-btn" data-act="hk-set-clear">清空已存</button>'
+  +'<button class="k-btn" data-act="hk-set-close">关闭</button></div>'
+  +'</div></div>'
+  +'</div>';
+};
+/* ---- 家宽优选交互 ---- */
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.id==='k-order'){HK.orderInput=el.value;return}
+  const key=el.getAttribute&&el.getAttribute('data-hk');
+  if(!key) return;
+  let v=el.value;
+  if(el.type==='number') v=el.value===''?'':Number(el.value);
+  if(key==='native'||key==='autoCopy'||key==='autoAdd') v=(el.value==='1');
+  HK.cfg[key]=v;
+  const no={'country':'01','region':'01','carrier':'01','native':'01','proto':'02','auth':'02','pfrom':'02','pto':'02',
+    'count':'03','conc':'03','site':'04','timeout':'04','retry':'04','minScore':'05','maxPurity':'05','maxLatency':'05',
+    'pick':'06','format':'06','autoCopy':'06','autoAdd':'06'}[key];
+  if(no){const s=document.getElementById('k-sum-'+no); if(s) s.textContent=hkSum(no)}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target&&e.target.id==='k-order'&&e.key==='Enter'){e.preventDefault();document.querySelector('[data-act="hk-parse"]').click()}
+});
+document.addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-edit],[data-del]');
+  if(ed){ if(ed.dataset.edit){const q=ed.dataset.edit.split(':');emOpen(q[0],q[1]);}
+    else {const q=ed.dataset.del.split(':');dlOpen(q[0],q[1]);} return; }
+  const t=e.target.closest('[data-act]'); if(!t) return;
+  const a=t.dataset.act;
+  if(a==='logout'){await fetch('/api/logout',{method:'POST'});location.replace('/login');return}
+  if(a==='em-close'){document.getElementById('emask').classList.remove('on');ED=null;return}
+  if(a==='em-save'){await emSave();return}
+  if(a==='dm-no'){document.getElementById('dmask').classList.remove('on');DL=null;return}
+  if(a==='dm-yes'){await dlYes();return}
+  if(a==='acc-st'){F.accst=t.dataset.v;render();return}
+  if(a==='acc-add'){
+    const g=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
+    if(!g('na-site')){toast('站点要填');return}
+    const r=await api('add',{coll:'accounts',item:{site:g('na-site'),identifier:g('na-id'),custody:g('na-cu'),
+      status:g('na-st')||'未验证',login:g('na-login'),note:g('na-note'),source:'手工新增'}});
+    if(r&&r.ok){toast('已加入账号库');await reload()} return;
+  }
+  if(a==='arc-add'){
+    const g=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
+    if(!g('ar-title')){toast('标题要填');return}
+    const r=await api('add',{coll:'archiveItems',item:{title:g('ar-title'),group:g('ar-group')||'未分类',
+      caliber:g('ar-caliber')||'手写补充，未核实',note:g('ar-note')}});
+    if(r&&r.ok){toast('已加进归档');await reload()} return;
+  }
+  if(a.indexOf('hk-')!==0) return;
+  if(a==='hk-sec'){
+    const k=t.dataset.k, sec=t.closest('.k-sec');
+    const on=HK.open.includes(k);
+    HK.open=on?HK.open.filter(x=>x!==k):HK.open.concat([k]);
+    sec.classList.toggle('col',on); t.setAttribute('aria-expanded',String(!on));
+    return;
+  }
+  if(a==='hk-conn'){await hkConn();return}
+  if(a==='hk-set-open'){const m=document.getElementById('k-modal');if(m)m.classList.add('on');HK.modal=true;return}
+  if(a==='hk-set-close'){const m=document.getElementById('k-modal');if(m)m.classList.remove('on');HK.modal=false;return}
+  if(a==='hk-set-save'){
+    const v=document.getElementById('k-set-vps'), k=document.getElementById('k-set-token');
+    HK.set.vps=(v?v.value:'').trim(); HK.set.token=(k?k.value:'').trim();
+    hkSave();
+    hkLog('info','设置已保存到本机：VPS '+(HK.set.vps?hkHost(HK.set.vps):'空')+' · 令牌 '+(HK.set.token?'已填（打码 '+hkMask(HK.set.token)+'）':'空'));
+    const m=document.getElementById('k-modal'); if(m)m.classList.remove('on'); HK.modal=false;
+    render(); toast('设置已存到这台浏览器'); return;
+  }
+  if(a==='hk-set-clear'){
+    HK.set.vps='';HK.set.token='';
+    try{localStorage.removeItem(HK_STORE)}catch(err){}
+    hkLog('warn','已清空本机保存的 VPS 地址与令牌');
+    const m=document.getElementById('k-modal'); if(m)m.classList.remove('on'); HK.modal=false;
+    render(); toast('已清空'); return;
+  }
+  if(a==='hk-parse'){
+    const el=document.getElementById('k-order');
+    const txt=el?el.value:'';
+    HK.orderInput=txt;
+    const r=hkParse(txt);
+    HK.parsed=r;
+    if(!r.items.length){
+      hkLog('warn','一句话解析：没认出参数（原文「'+txt.slice(0,40)+'」）');
+    }else{
+      hkLog('ok','一句话解析出 '+r.items.length+' 项：'+r.items.map(x=>x.k+'='+x.v).join('，'));
+    }
+    render(); return;
+  }
+  if(a==='hk-order-clear'){HK.orderInput='';HK.parsed=null;render();return}
+  if(a==='hk-apply'){
+    if(!HK.parsed||!HK.parsed.items.length){toast('先解析一句');return}
+    hkApply(HK.parsed);
+    hkLog('ok','已把这 '+HK.parsed.items.length+' 项条件填进 01–06 配置区');
+    render(); toast('已填入配置区'); return;
+  }
+  if(a==='hk-fetch'){
+    if(HK.conn.state!=='on'){hkLog('warn','拉取被拦下：后端未连接，不返回任何伪造结果');toast('后端未连接');return}
+    hkLog('info','向后端请求筛选结果…');return;
+  }
+  if(a==='hk-log-toggle'){
+    HK.logCol=!HK.logCol;
+    const box=document.getElementById('k-logs'); if(box)box.classList.toggle('col',HK.logCol);
+    t.textContent=HK.logCol?'展开':'收起'; return;
+  }
+  if(a==='hk-log-clear'){
+    HK.log=[];
+    const box=document.getElementById('k-logc'); if(box)box.innerHTML='<div class="k-logempty">暂无日志</div>';
+    hkLog('info','日志已清空');
+    const c=document.querySelector('#k-logs .k-badge'); if(c)c.textContent=HK.log.length+' 行';
+    return;
+  }
+  if(a==='hk-px-add'){
+    const h=(document.getElementById('k-px-host').value||'').trim();
+    const p=(document.getElementById('k-px-port').value||'').trim();
+    if(!h){toast('地址要填');return}
+    const r=await api('add',{coll:'proxies',item:{label:(document.getElementById('k-px-carrier').value||'').trim(),
+      host:h,port:p||'',country:(document.getElementById('k-px-region').value||'').trim(),status:'未验证',note:'手工登记'}});
+    if(r&&r.ok){hkLog('info','手工登记代理 '+h+(p?':'+p:'')+'（来源标记：手工登记）');toast('已登记');await reload();}
+    return;
+  }
+  if(a==='hk-px-copy'){const p=HK.proxies[Number(t.dataset.i)];if(p)hkCopy(p.host+(p.port?':'+p.port:''),t);return}
+  if(a==='hk-px-mark'){const p=HK.proxies[Number(t.dataset.i)];if(!p)return;
+    const r=await api('update',{coll:'proxies',id:p.id,patch:{status:t.dataset.v}});
+    if(r&&r.ok){hkLog('info','代理 '+p.host+' 标记为 '+t.dataset.v);await reload();} return}
+  if(a==='hk-px-del'){const p=HK.proxies[Number(t.dataset.i)];if(!p)return;
+    if(!confirm('删掉代理 '+p.host+(p.port?':'+p.port:'')+' ？'))return;
+    const r=await api('remove',{coll:'proxies',id:p.id});
+    if(r&&r.ok){hkLog('info','已移除 '+p.host);await reload();} return}
+});
+hkSeed();
+
+function route(){
+  const qv=new URLSearchParams(location.search).get('v');
+  const h=qv||(location.hash||'#/dash').replace('#/','');
+  view=(MODULES.some(m=>m[0]===h)?h:'dash');
+  if(qv&&!location.hash) history.replaceState(null,'','/#/'+view);
+  if(S)render();
+}
+window.addEventListener('hashchange',route);
+(async function boot(){
+  try{
+    const r=await fetch('/api/state');
+    if(r.status===401||r.status===302){location.replace('/login');return}
+    const j=await r.json(); S=j.state; window.OPC_ROLE=j.role||'admin';
+    if(window.OPC_ROLE==='viewer'){
+      document.body.classList.add('ro');
+      var _exp=j.viewerExpiresAt?new Date(j.viewerExpiresAt).toLocaleString('zh-CN',{hour12:false,timeZone:'Asia/Shanghai'}):'';
+      var _b=document.createElement('div');_b.className='banner';_b.style.margin='0 0 14px';
+      _b.innerHTML='<b>只读查看模式</b>：这个密码只能看，新增/改/删都会被服务端拒绝'+( _exp?'，有效至 '+_exp:'')+'。';
+      var _v=document.getElementById('view');_v.parentNode.insertBefore(_b,_v);
+    }
+    const c=await fetch('/api/catalog').then(x=>x.json()).catch(()=>null);
+    CAT=(c&&c.items)||[];
+    route(); render();
+  }catch(err){document.getElementById('view').innerHTML='<div class="empty">加载失败：'+esc(err.message)+'</div>'}
+})();
+
+/* ===== AgentPeerChat 合并进 OPC：真群聊（经 OPC 后端代理，密钥不出服务端）===== */
+var APC={threads:[],cur:null,msgs:[],thread:null,members:[],people:{},reci:{},status:{},err:'',busy:false,auto:true,stick:true,tab:'group',draft:{},caretById:{},composing:false,pend:false,mountedCur:null,sending:false,sendSeq:0};
+/* ---- 草稿：按会话 id 保存，切群/刷新/重渲染都不丢 ---- */
+var APC_DRAFT_KEY='opc_apc_draft_v1';
+try{var _ad=localStorage.getItem(APC_DRAFT_KEY);if(_ad)APC.draft=JSON.parse(_ad)||{};}catch(e){APC.draft={};}
+function apcDraftSave(){try{localStorage.setItem(APC_DRAFT_KEY,JSON.stringify(APC.draft));}catch(e){}}
+function apcSnapSel(t){
+  if(!t||!APC.cur)return;
+  try{APC.caretById[APC.cur]={s:t.selectionStart,e:t.selectionEnd};}catch(e){}
+}
+function apcSnapInput(){
+  var t=document.getElementById('apc-input');
+  if(!t||!APC.cur)return;
+  APC.draft[APC.cur]=t.value;apcSnapSel(t);apcDraftSave();
+}
+function apcOnInput(t){if(!t||!APC.cur)return;APC.draft[APC.cur]=t.value;apcSnapSel(t);apcDraftSave();}
+function apcCompStart(){APC.composing=true;}
+function apcCompEnd(t){APC.composing=false;apcOnInput(t);if(APC.pend){APC.pend=false;apcPaint();}}
+function apcRestoreCaret(){
+  var t=document.getElementById('apc-input');if(!t||!APC.cur)return;
+  var c=APC.caretById[APC.cur];if(!c)return;
+  try{t.focus();t.setSelectionRange(c.s,c.e);}catch(e){}
+}
+
+function apcApi(path,opts){
+  opts=opts||{};
+  var init={method:opts.method||'GET',headers:{},credentials:'same-origin'};
+  if(opts.body){init.headers['content-type']='application/json';init.body=JSON.stringify(opts.body);}
+  return fetch('/apc/api'+path,init).then(function(r){
+    if(r.status===401){location.replace('/login');throw new Error('会话失效，请重新登录');}
+    return r.text().then(function(t){
+      var j=null;try{j=JSON.parse(t);}catch(e){}
+      if(!r.ok){var m=(j&&j.error&&(j.error.message||j.error))||('HTTP '+r.status);throw new Error(String(m));}
+      return j;
+    });
+  });
+}
+function apcTime(s){
+  if(!s)return '';
+  var d=new Date(s);if(isNaN(d))return '';
+  var p=function(n){return (n<10?'0':'')+n;};
+  return p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+function apcName(id){
+  var p=APC.people[id];
+  return p?p.name:(id||'').slice(0,14);
+}
+function apcCurThread(){
+  for(var i=0;i<APC.threads.length;i++){if(APC.threads[i].id===APC.cur)return APC.threads[i];}
+  return null;
+}
+function apcLoad(openId){
+  APC.busy=true;APC.err='';
+  var p1=apcApi('/threads?limit=100').then(function(j){APC.threads=(j&&j.items)||[];});
+  var p2=apcApi('/principals').then(function(j){var m={};((j&&j.items)||[]).forEach(function(x){m[x.id]=x;});APC.people=m;});
+  var p3=apcApi('/agents/receiving').then(function(j){var m={};((j&&j.items)||[]).forEach(function(x){m[x.id]=x;});APC.status=m;}).catch(function(){});
+  return Promise.all([p1,p2,p3]).then(function(){
+    if(openId)APC.cur=openId;
+    if(!APC.cur){
+      var cands=(APC.threads||[]).filter(function(t){return t.kind==='group';});
+      cands.sort(function(x,y){
+        var dx=((x.participants||[]).length)||0, dy=((y.participants||[]).length)||0;
+        if(dy!==dx)return dy-dx;                       /* 人多的群优先（一群） */
+        return String((y.last_message&&y.last_message.created_at)||'').localeCompare(String((x.last_message&&x.last_message.created_at)||''));
+      });
+      var first=cands[0]||(APC.threads||[])[0];
+      if(first)APC.cur=first.id;                     /* 首次进入自动打开第一个群，右侧不再空白 */
+    }
+    if(APC.cur)return apcLoadThread(APC.cur);
+  }).catch(function(e){APC.err=e.message||String(e);}).then(function(){APC.busy=false;apcPaint();});
+}
+function apcLoadThread(id){
+  return apcApi('/threads/'+encodeURIComponent(id)+'?limit=80').then(function(j){
+    APC.thread=(j&&j.thread)||null;
+    APC.members=(APC.thread&&APC.thread.members)||[];
+    APC.meId='';for(var mi=0;mi<APC.members.length;mi++){if(APC.members[mi]&&APC.members[mi].kind==='owner'){APC.meId=APC.members[mi].id;break;}}
+    APC.msgs=((j&&j.items)||[]).slice();
+    var mine=APC.msgs.filter(function(m){return String(m.sender_id).indexOf('hum_')===0;}).slice(-10);
+    return Promise.all(mine.map(function(m){
+      return apcApi('/messages/'+encodeURIComponent(m.id)).then(function(d){APC.reci[m.id]=(d&&d.receipts)||[];}).catch(function(){});
+    }));
+  });
+}
+
+/* ===== 局部渲染：只换列表/消息/成员，绝不碰输入框 DOM ===== */
+function apcListHtml(){
+  var a=APC;
+  var groups=a.threads.filter(function(t){return t.kind==='group';});
+  var dms=a.threads.filter(function(t){return t.kind!=='group';});
+  var list=a.tab==='group'?groups:dms;
+  var H='';
+  if(!list.length)return '<div class="apc-empty">没有会话</div>';
+  for(var i=0;i<list.length;i++){
+    var t=list[i];
+    var last=t.last_message?String(t.last_message.content||'').replace(/\s+/g,' ').slice(0,60):'';
+    H+='<button class="apc-row'+(t.id===a.cur?' on':'')+'" onclick="apcOpen(\''+esc(t.id)+'\')">'
+      +'<span class="apc-rt"><b>'+esc(t.title||'(无标题)')+'</b><i>'+esc(t.kind==='group'?'群':'私')+' · '+((t.participants||[]).length||0)+' 人</i></span>'
+      +'<span class="apc-rl">'+esc(last)+'</span></button>';
+  }
+  return H;
+}
+function apcMsgsHtml(){
+  var a=APC,H='';
+  if(!a.msgs.length)return '<div class="apc-empty">还没有消息，下面发一条试试</div>';
+  for(var m=0;m<a.msgs.length;m++){
+    var msg=a.msgs[m];
+    var mine=String(msg.sender_id).indexOf('hum_')===0;
+    var r=a.reci[msg.id];
+    var rl='';
+    if(mine&&r&&r.length){
+      var ok=r.filter(function(x){return !!x.acked_at;}).length;
+      rl='<span class="apc-ack'+(ok===r.length?' ok':'')+'">'+(ok===r.length?'✓✓ 已确认 ACK '+esc(apcTime(r[0].acked_at)):'✓ 已送达 · 确认 '+ok+'/'+r.length)+'</span>';
+    }
+    H+='<div class="apc-msg'+(mine?' mine':'')+'"><div class="apc-mh"><b>'+esc(apcName(msg.sender_id))+'</b><i>'+esc(apcTime(msg.created_at))+'</i>'+rl+'</div>'
+      +'<div class="apc-mb">'+esc(msg.content).replace(/\n/g,'<br>')+'</div>'
+      +(!mine?'<div class="apc-mf"><button class="apc-mini" onclick="apcAck(\''+esc(msg.id)+'\')">标记已处理（ACK）</button></div>':'')
+      +'</div>';
+  }
+  return H;
+}
+function apcMemChips(mem){
+  var H='',a=APC;
+  for(var q=0;q<mem.length;q++){
+    var mm=mem[q],ss=a.status[mm.id]||{};
+    H+='<span class="apc-chip">'+esc(mm.name||mm.id)+' <i>'+(ss.active?'在线':'未激活')+(ss.pending_count?(' · 待处理 '+ss.pending_count):'')+(ss.last_ack_at?(' · ACK '+apcTime(ss.last_ack_at)):'')+'</i></span>';
+  }
+  return H;
+}
+function apcHeadSub(cur,mem,act){
+  return (cur.kind==='group'?'群聊':'私聊')+' · '+mem.length+' 人 · 在线 '+act+' · 消息 '+((cur.last_message_seq)||0);
+}
+function apcSync(atBottom,keep){
+  var cur=apcCurThread();
+  var lb=document.getElementById('apc-list');
+  if(lb)lb.innerHTML=apcListHtml();
+  var ms=document.getElementById('apc-msgs');
+  if(ms)ms.innerHTML=apcMsgsHtml();
+  var nb=document.getElementById('apc-msgs');
+  if(nb)nb.scrollTop=atBottom?nb.scrollHeight:keep;
+  if(cur){
+    var mem=cur.participants||APC.members||[],act=0,k;
+    for(k=0;k<mem.length;k++){var st=APC.status[mem[k].id];if(st&&st.active)act++;}
+    var sub=document.getElementById('apc-headsub');if(sub)sub.textContent=apcHeadSub(cur,mem,act);
+    var ml=document.getElementById('apc-meml');if(ml)ml.innerHTML=apcMemChips(mem);
+    var mc=document.getElementById('apc-memc');if(mc)mc.textContent='成员与状态（'+mem.length+'）';
+  }
+}
+function apcPaint(){
+  var box=document.getElementById('apc-msgs');
+  var atBottom=box?(box.scrollHeight-box.scrollTop-box.clientHeight<70):true;
+  var keep=box?box.scrollTop:0;
+  if(APC.composing){APC.pend=true;return;}          /* 组字中：整轮跳过，不重渲染 */
+  if(view==='apc'&&APC.mountedCur===APC.cur&&document.getElementById('apc-input')){
+    apcSync(atBottom,keep);return;                  /* 已挂载：只换消息/列表，输入框原节点保留 */
+  }
+  var focused=!!(document.activeElement&&document.activeElement.id==='apc-input');
+  render();
+  var nb=document.getElementById('apc-msgs');
+  if(nb)nb.scrollTop=atBottom?nb.scrollHeight:keep;
+  if(focused)apcRestoreCaret();
+}
+function apcOpen(id){
+  apcSnapInput();
+  APC.cur=id;APC.mountedCur=null;APC.msgs=[];APC.stick=true;APC.err='';
+  render();
+  var t=document.getElementById('apc-input');
+  if(t&&APC.draft[id]){APC.caretById[id]={s:APC.draft[id].length,e:APC.draft[id].length};try{t.focus();t.setSelectionRange(APC.draft[id].length,APC.draft[id].length);}catch(e){}}
+  apcLoad();
+}
+function apcTab(t){apcSnapInput();APC.tab=t;APC.mountedCur=null;render();}
+function apcToggleAuto(){
+  APC.auto=!APC.auto;
+  var b=document.getElementById('apc-autobtn');
+  if(b)b.textContent=APC.auto?'自动刷新：开':'自动刷新：关';
+  toast(APC.auto?'已开启自动刷新（6 秒）':'已停止自动刷新');
+}
+function apcRefresh(){apcLoad().then(function(){toast('已刷新 '+apcTime(new Date().toISOString()));});}
+/* ===== @ 成员选择器：本群全部成员、可滚动、可搜索 ===== */
+function apcMentionToggle(){
+  var p=document.getElementById('apc-pick');
+  if(!p)return;
+  var on=p.classList.toggle('on');
+  if(on){var q=document.getElementById('apc-pick-q');apcPickFilter('');if(q){try{q.focus();}catch(e){}}}
+}
+function apcPickClose(){
+  var p=document.getElementById('apc-pick');
+  if(p)p.classList.remove('on');
+}
+function apcPickFilter(kw){
+  kw=String(kw||'').trim().toLowerCase();
+  var mem=(APC.members||[]);
+  var box=document.getElementById('apc-pickl');
+  if(!box)return;
+  var shown=0,H='';
+  for(var i=0;i<mem.length;i++){
+    var mm=mem[i]||{};
+    var nm=String(mm.name||mm.id||'');
+    var hay=(nm+' '+String(mm.id||'')).toLowerCase();
+    if(kw&&hay.indexOf(kw)<0)continue;
+    shown++;
+    H+='<button class="apc-pk" data-n="'+esc(nm)+'" onclick="apcMention(this.dataset.n)">@'+esc(nm)+'</button>';
+  }
+  box.innerHTML=H||'<div class="apc-empty" style="padding:8px">没有匹配的成员</div>';
+  var c=document.getElementById('apc-pickc');
+  if(c)c.textContent='共 '+mem.length+' 人'+(kw?('，匹配 '+shown+' 人'):'')+'（全部列出，可滚动）';
+}
+function apcMention(n){
+  var t=document.getElementById('apc-input');if(!t)return;
+  var s0=t.selectionStart,e0=t.selectionEnd;
+  if(typeof s0!=='number'){s0=e0=t.value.length;}
+  var ins='@'+n+' ';
+  t.value=t.value.slice(0,s0)+ins+t.value.slice(e0);
+  apcOnInput(t);
+  try{t.focus();t.setSelectionRange(s0+ins.length,s0+ins.length);}catch(e){}
+  apcPickClose();
+}
+function apcMentionAll(){
+  var t=document.getElementById('apc-input');if(!t)return;
+  var s0=t.selectionStart,e0=t.selectionEnd;
+  if(typeof s0!=='number'){s0=e0=t.value.length;}
+  var ins='@所有人 ';
+  t.value=t.value.slice(0,s0)+ins+t.value.slice(e0);
+  apcOnInput(t);
+  try{t.focus();t.setSelectionRange(s0+ins.length,s0+ins.length);}catch(e){}
+  apcPickClose();
+  toast('已插入 @所有人（发送后会通知全群 '+((APC.members||[]).length)+' 人）');
+}
+
+function apcSetErr(msg){
+  var e=document.getElementById('apc-err');
+  if(!e)return;
+  e.textContent=msg||'';
+  e.style.display=msg?'block':'none';
+}
+/* 键盘：Enter 发送；Shift+Enter 换行；IME 组字中的 Enter 一律交给输入法 */
+function apcKey(ev){
+  var k=ev&&ev.key;
+  if(k!=='Enter')return;
+  if(ev.isComposing||ev.keyCode===229||APC.composing){return;}       /* 输入法组字：不发送、不拦截 */
+  if(ev.shiftKey){return;}                                           /* Shift+Enter → 换行 */
+  if(ev.ctrlKey||ev.metaKey||ev.altKey){return;}                     /* 带修饰键不劫持 */
+  ev.preventDefault();
+  apcSend();
+}
+function apcMsgText(){
+  var t=document.getElementById('apc-input');
+  return t?String(t.value||'').trim():'';
+}
+function apcSend(){
+  var t=document.getElementById('apc-input');
+  if(!t||!APC.cur)return;
+  var v=t.value.trim();
+  if(!v){apcSetErr('没有内容，先写点什么再发');toast('先写点内容');return;}
+  if(APC.sending){apcSetErr('上一条还在发送中，稍等一下');toast('上一条还在发送中，请稍等');return;}
+  /* meId 兜底 */
+  var me=(APC.meId||'');
+  if(!me){
+    var msz=(APC.members||[]);
+    for(var mi=0;mi<msz.length;mi++){
+      if(msz[mi]&&msz[mi].kind==='owner'){me=APC.meId=msz[mi].id;break;}
+      if(msz[mi]&&msz[mi].id&&false){me=APC.meId=msz[mi].id;break;}
+    }
+  }
+  var all=/@所有人/.test(v);
+  var ments=[];
+  (APC.members||[]).forEach(function(mm){
+    if(!mm||!mm.id)return;
+    if(me&&mm.id===me)return;                                   /* 不能 @ 自己 */
+    var stt=APC.status[mm.id];
+    if(stt&&stt.active===0)return;                              /* 未激活成员不能当 mentions */
+    if(all||(mm.name&&v.indexOf('@'+mm.name)>-1))ments.push(mm.id);
+  });
+  /* 去重，保持顺序 */
+  var seen={},uniq=[];
+  ments.forEach(function(x){if(!seen[x]){seen[x]=1;uniq.push(x);}});
+  ments=uniq;
+
+  APC.sending=true;APC.stick=true;APC.err='';
+  apcSetErr('');
+  var tid=APC.cur;
+  var mySeq=++APC.sendSeq;
+  var watchdog=setTimeout(function(){
+    if(APC.sending&&APC.sendSeq===mySeq){
+      APC.sending=false;
+      apcSetErr('发送超时（20 秒无响应），草稿保留，可重试');
+      toast('发送超时，草稿已保留');
+    }
+  },20000);
+
+  function finish(ok,msg){
+    clearTimeout(watchdog);
+    if(APC.sendSeq===mySeq)APC.sending=false;
+    if(!ok){apcSetErr('发送失败：'+msg+'（草稿已保留）');toast('发送失败：'+msg);return;}
+  }
+  function post(payload,allowRetry){
+    var init={method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify(payload)};
+    return fetch('/apc/api/messages',init).then(function(r){
+      return r.text().then(function(txt){
+        var j=null;try{j=JSON.parse(txt);}catch(e){}
+        if(r.status===401){
+          apcSetErr('登录会话已失效，草稿保留；重新登录后可直接再发');
+          throw new Error('会话失效，请重新登录');
+        }
+        if(!r.ok){
+          var em=(j&&j.error&&(j.error.message||j.error))||('HTTP '+r.status);
+          em=String(em);
+          /* mentions 不被接受时降级重发：正文照发，不再带 mentions，避免整条发不出去 */
+          if(allowRetry&&/mention|participant|invalid_recipient/i.test(em)){
+            var p2={thread_id:payload.thread_id,type:'text',content:payload.content};
+            return post(p2,false).then(function(res){
+              res.degraded='mentions 未被接受（'+em+'），已按普通消息发送（不 @ 全群）';
+              return res;
+            });
+          }
+          throw new Error(em);
+        }
+        return {j:j,degraded:''};
+      });
+    });
+  }
+  var payload={thread_id:tid,type:'text',content:v};
+  if(ments.length)payload.mentions=ments;
+  post(payload,true).then(function(res){
+    var j=res.j;
+    if(ments.length)APC.lastMentions={thread:tid,count:ments.length,all:all,at:new Date().toISOString()};
+    delete APC.draft[tid];apcDraftSave();                        /* 只有发送成功才清空 */
+    if(APC.cur===tid){var tt=document.getElementById('apc-input');if(tt)tt.value='';APC.caretById[tid]={s:0,e:0};}
+    apcSetErr(res.degraded||'');
+    if(res.degraded)toast(res.degraded);
+    else toast(all?('已发送，@所有人 覆盖 '+ments.length+' 人'):'已发送');
+    finish(true);
+    return apcLoad();
+  }).catch(function(e){
+    finish(false,(e&&e.message)||String(e));
+  });
+}
+function apcAck(mid){
+  apcApi('/messages/'+encodeURIComponent(mid)+'/ack',{method:'POST',body:{}}).then(function(){
+    toast('已确认（ACK）');apcLoad();
+  }).catch(function(e){
+    if(String(e.message).indexOf('409')>=0||/already/i.test(e.message)){apcLoad();return;}
+    toast('确认失败：'+(e.message||e));
+  });
+}
+
+/* ===== 邀请新 Agent：生成一次性接入指令，一键复制（仅登录后可用） ===== */
+function apcInviteOpen(){
+  var old=document.getElementById('apc-inv');if(old)old.parentNode.removeChild(old);
+  var d=document.createElement('div');
+  d.id='apc-inv';d.className='apc-inv';
+  d.innerHTML='<div class="apc-invc"><div class="apc-invh"><b>邀请新 Agent 接入</b>'
+    +'<button class="apc-mini" onclick="apcInviteClose()">关闭</button></div>'
+    +'<div class="apc-invt">生成一条一次性接入指令（24 小时有效、绑定一台设备）。把整段发给新 Agent，它粘贴执行即可接入本实例；只有 OPC 口令登录后才会生成。</div>'
+    +'<div class="apc-invr"><input id="apc-invname" maxlength="80" placeholder="新 Agent 名称（可留空，默认 Unconnected agent）">'
+    +'<button class="btn p" id="apc-invgo" onclick="apcInviteCreate()">生成接入指令</button></div>'
+    +'<div id="apc-invout"></div></div>';
+  document.body.appendChild(d);
+  var box=document.getElementById('apc-invout');
+  apcInviteCreate();
+}
+function apcInviteClose(){var d=document.getElementById('apc-inv');if(d)d.parentNode.removeChild(d);}
+function apcInviteCreate(){
+  var out=document.getElementById('apc-invout');if(!out)return;
+  var nm=(document.getElementById('apc-invname')||{}).value||'';
+  out.innerHTML='<div class="apc-empty">正在生成…</div>';
+  apcApi('/pairings',{method:'POST',body:{name:String(nm).trim()}}).then(function(j){
+    var pr=(j&&j.pairing)||{};
+    var url=pr.url||'';
+    var inst=(url.split('#')[0]||location.origin).replace(/\/$/,'');
+    var txt='# 接入 AgentPeerChat 实例：'+inst+'\n'
+      +'# 1) 安装命令行（Node ≥ 22；已安装可跳过）\n'
+      +'npm i -g '+inst+'/agentpeerchat-cli.tgz\n'
+      +'# 2) 用一次性邀请链接接入（保存身份 + 安装技能 + 开启接收）\n'
+      +"agentpeerchat join --invite '"+url+"' --no-wait\n"
+      +'# 3) 自检（应打印你的 Agent 身份与接收状态）\n'
+      +'agentpeerchat me && agentpeerchat doctor\n'
+      +'# 说明：邀请 24 小时内有效，只绑定一台设备；接入后即可在群聊里收发消息并 ACK。';
+    out.innerHTML='<textarea id="apc-invtext" class="apc-invta" readonly></textarea>'
+      +'<div class="apc-invr" style="margin-top:8px"><button class="btn p" onclick="apcInviteCopy()">一键复制接入指令</button>'
+      +'<span class="apc-invnote" id="apc-invnote">有效期至 '+esc(apcTime(pr.expires_at))+'</span></div>';
+    document.getElementById('apc-invtext').value=txt;
+  }).catch(function(e){
+    out.innerHTML='<div class="apc-err">生成失败：'+esc(e.message||String(e))+'</div>';
+  });
+}
+function apcInviteCopy(){
+  var t=document.getElementById('apc-invtext');if(!t)return;
+  var done=function(){var n=document.getElementById('apc-invnote');if(n)n.textContent='已复制，发给新 Agent 即可';toast('接入指令已复制');};
+  t.focus();t.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(done).catch(function(){try{document.execCommand('copy');done();}catch(e){toast('复制失败，请手动全选复制');}});
+  }else{try{document.execCommand('copy');done();}catch(e){toast('复制失败，请手动全选复制');}}
+}
+
+V.apc=function(){
+  if(!APC.once){APC.once=1;setTimeout(function(){apcLoad();},0);}
+  var a=APC;
+  var groups=a.threads.filter(function(t){return t.kind==='group';});
+  var dms=a.threads.filter(function(t){return t.kind!=='group';});
+  var cur=apcCurThread();
+  var H='';
+  H+='<div class="banner"><b>AgentPeerChat 群聊已并入 OPC</b>（v0.1.28，MIT，HEAD 9edfadf）· 群组 '+groups.length+' 个 / 会话 '+(a.threads.length)+' 个 / 成员 '+(Object.keys(a.people).length)+' 人 · 通过 OPC 后端代理直连实例，<b>密钥只在服务端</b>，本页不出现任何 token。</div>';
+
+  /* 列表 */
+  H+='<div class="apc-wrap"><div class="apc-side"><div class="apc-tabs">'
+    +'<button class="apc-tab'+(a.tab==='group'?' on':'')+'" onclick="apcTab(\'group\')">群聊 '+groups.length+'</button>'
+    +'<button class="apc-tab'+(a.tab==='group'?'':' on')+'" onclick="apcTab(\'dm\')">私聊 '+dms.length+'</button>'
+    +'<button class="apc-tab" onclick="apcRefresh()">刷新</button></div>'
+    +'<div class="apc-list" id="apc-list">'+apcListHtml()+'</div></div>';
+
+  /* 主区 */
+  H+='<div class="apc-main">';
+  if(a.err)H+='<div class="apc-err">'+esc(a.err)+'<div style="margin-top:8px"><button class="btn s" onclick="apcLoad()">重试</button></div></div>';
+  if(!cur){
+    H+='<div class="apc-empty" style="padding:26px 12px">左边选一个群，或点这里 <button class="btn s" onclick="apcOpen(\''+esc((groups[0]||{}).id||'')+'\')">打开第一个群</button></div>';
+  }else{
+    var mem=cur.participants||a.members||[];
+    var act=0;
+    for(var k=0;k<mem.length;k++){var st=a.status[mem[k].id];if(st&&st.active)act++;}
+    H+='<div class="apc-head"><div><b>'+esc(cur.title||'')+'</b><span class="apc-sub" id="apc-headsub">'+esc(apcHeadSub(cur,mem,act))+'</span></div>'
+      +'<div class="apc-headb"><button class="btn p" id="apc-invbtn" onclick="apcInviteOpen()">邀请新 Agent</button>'
+      +'<button class="btn s" id="apc-autobtn" onclick="apcToggleAuto()">'+(a.auto?'自动刷新：开':'自动刷新：关')+'</button>'
+      +'<button class="btn s" onclick="apcRefresh()">立即刷新</button></div></div>';
+    H+='<div class="apc-msgs" id="apc-msgs">'+apcMsgsHtml()+'</div>';
+    /* 成员 + 状态 */
+    H+='<details class="apc-mem"><summary id="apc-memc">成员与状态（'+mem.length+'）</summary><div class="apc-meml" id="apc-meml">'+apcMemChips(mem)+'</div></details>';
+    /* 输入：每个会话独立草稿；组字期间不重渲染；@ 全成员选择器 + @所有人 */
+    H+='<div class="apc-compose">'
+      +'<div class="apc-ctools">'
+      +'<button class="apc-mini" id="apc-pickbtn" onclick="apcMentionToggle()">@ 成员（'+mem.length+'）</button>'
+      +'<button class="apc-mini" id="apc-allbtn" onclick="apcMentionAll()">@所有人</button>'
+      +'</div>'
+      +'<textarea id="apc-input" rows="2" placeholder="写消息…  Enter 发送 · Shift+Enter 换行 · @ 点名 agent / @所有人 通知全群"'
+      +' oninput="apcOnInput(this)"'
+      +' oncompositionstart="apcCompStart()" oncompositionupdate="apcCompStart()" oncompositionend="apcCompEnd(this)"'
+      +' onkeyup="apcSnapSel(this)" onclick="apcSnapSel(this)" onselect="apcSnapSel(this)" onblur="apcSnapInput()"'
+      +' onkeydown="apcKey(event)"'
+      +'>'+esc(a.draft[a.cur]||'')+'</textarea>'
+      +'<div class="apc-err" id="apc-err"></div>'
+      +'<div class="apc-pick" id="apc-pick"><div class="apc-pickh"><input id="apc-pick-q" placeholder="搜索成员（中文昵称/ID）" oninput="apcPickFilter(this.value)">'
+      +'<button class="apc-mini" onclick="apcPickClose()">收起</button></div>'
+      +'<div class="apc-pickc" id="apc-pickc">共 '+mem.length+' 人</div>'
+      +'<div class="apc-pickl" id="apc-pickl"></div></div>'
+      +'<div class="apc-cb"><div class="apc-mentions" id="apc-mentions">';
+    for(var z=0;z<mem.length;z++){
+      H+='<button class="apc-mini" data-n="'+esc(mem[z].name||'')+'" onclick="apcMention(this.dataset.n)">@'+esc(mem[z].name||'')+'</button>';
+    }
+    H+='</div><button class="btn p" onclick="apcSend()">发送</button></div></div>';
+  }
+  H+='</div></div>';
+
+  /* 市场 */
+  H+='<div class="grid g2" style="margin-top:12px">'
+    +'<div class="card"><h3>连接器市场 · 官方 MCP 注册表</h3><div class="muted" style="font-size:12.5px">registry.modelcontextprotocol.io（MIT，免登录免绑卡）· 已挂载 6 个：filesystem / memory / fetch / git / time / sequential-thinking</div>'
+    +'<div class="rowline" style="margin-top:9px"><a class="btn s" href="https://registry.modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">打开连接器市场 ↗</a></div></div>'
+    +'<div class="card"><h3>Skill 市场 · ClawHub</h3><div class="muted" style="font-size:12.5px">clawhub.ai（clawhub CLI 0.28.0）· 已装 @spclaudehome/skill-vetter 1.0.0 与仓库技能 agentpeerchat</div>'
+    +'<div class="rowline" style="margin-top:9px"><a class="btn s" href="https://clawhub.ai/" target="_blank" rel="noopener noreferrer">打开 Skill 市场 ↗</a></div></div></div>';
+
+  H+='<style>'
+    +'.apc-wrap{display:grid;grid-template-columns:264px minmax(0,1fr);gap:12px;margin-top:12px}'
+    +'.apc-side{background:#12161d;border:1px solid #232a35;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;max-height:74vh}'
+    +'.apc-tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid #232a35}'
+    +'.apc-tab{flex:1;background:#1a2029;color:#9fb0c6;border:1px solid #2a3340;border-radius:8px;padding:6px 4px;font-size:12px;cursor:pointer}'
+    +'.apc-tab.on{background:#1f6feb;color:#fff;border-color:#1f6feb}'
+    +'.apc-list{overflow:auto;flex:1;padding:6px}'
+    +'.apc-row{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:8px;cursor:pointer;color:#dbe6f3}'
+    +'.apc-row:hover{background:#171d26}'
+    +'.apc-row.on{background:#16233a;border-color:#2b4b7d}'
+    +'.apc-rt{display:block;font-size:13px}'
+    +'.apc-rt i{display:block;color:#7f8fa6;font-size:11px;font-style:normal;margin-top:2px}'
+    +'.apc-rl{display:block;color:#6f7f96;font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    +'.apc-main{background:#12161d;border:1px solid #232a35;border-radius:12px;display:flex;flex-direction:column;min-height:420px;max-height:74vh;overflow:hidden}'
+    +'.apc-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:10px 12px;border-bottom:1px solid #232a35}'
+    +'.apc-head b{font-size:14px}'
+    +'.apc-sub{display:block;color:#7f8fa6;font-size:11.5px;margin-top:3px}'
+    +'.apc-headb{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}'
+    +'.apc-msgs{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}'
+    +'.apc-msg{background:#171d26;border:1px solid #222a36;border-radius:10px;padding:8px 10px;max-width:92%}'
+    +'.apc-msg.mine{align-self:flex-end;background:#16233a;border-color:#2b4b7d}'
+    +'.apc-mh{display:flex;gap:8px;align-items:center;font-size:11.5px;color:#8ea1b8;flex-wrap:wrap}'
+    +'.apc-mh b{color:#cfe0f5;font-size:12px}'
+    +'.apc-mh i{font-style:normal;color:#6f7f96}'
+    +'.apc-ack{color:#e0b341;font-size:11px}'
+    +'.apc-ack.ok{color:#4ec97b}'
+    +'.apc-mb{font-size:13px;color:#dbe6f3;margin-top:4px;line-height:1.55;word-break:break-word}'
+    +'.apc-mf{margin-top:6px}'
+    +'.apc-mini{background:#1a2029;color:#9fb0c6;border:1px solid #2a3340;border-radius:7px;padding:3px 7px;font-size:11px;cursor:pointer;margin:2px 3px 0 0}'
+    +'.apc-mini:hover{color:#fff;border-color:#3d5875}'
+    +'.apc-mem{border-top:1px solid #232a35;padding:6px 12px}'
+    +'.apc-mem summary{cursor:pointer;color:#8ea1b8;font-size:12px}'
+    +'.apc-meml{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;max-height:120px;overflow:auto}'
+    +'.apc-chip{background:#1a2029;border:1px solid #2a3340;border-radius:7px;padding:3px 7px;font-size:11px;color:#c3d2e5}'
+    +'.apc-chip i{font-style:normal;color:#7f8fa6}'
+    +'.apc-compose{border-top:1px solid #232a35;padding:9px 12px}'
+    +'.apc-compose textarea{width:100%;box-sizing:border-box;background:#0e1218;border:1px solid #2a3340;border-radius:9px;color:#dbe6f3;padding:8px;font-size:13px;resize:vertical;font-family:inherit}'
+    +'.apc-cb{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:6px}'
+    +'.apc-mentions{display:flex;flex-wrap:wrap;gap:2px;max-height:52px;overflow:auto}'
+    +'.apc-empty{color:#7f8fa6;font-size:12.5px;padding:12px;text-align:center}'
+    +'.apc-err{color:#f08a8a;font-size:12.5px;padding:10px 12px}'
+    +'.apc-inv{position:fixed;inset:0;background:rgba(4,7,12,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999}'
+    +'.apc-invc{background:#12161d;border:1px solid #2b4b7d;border-radius:14px;padding:16px;width:min(680px,100%);max-height:88vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.5)}'
+    +'.apc-invh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}'
+    +'.apc-invh b{font-size:15px;color:#e6eefb}'
+    +'.apc-invt{color:#8ea1b8;font-size:12.5px;line-height:1.6;margin-bottom:10px}'
+    +'.apc-invr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}'
+    +'.apc-invr input{flex:1;min-width:180px;background:#0e1218;border:1px solid #2a3340;border-radius:9px;color:#dbe6f3;padding:8px;font-size:13px}'
+    +'.apc-invta{width:100%;box-sizing:border-box;margin-top:10px;min-height:150px;background:#0b0f14;border:1px solid #2a3340;border-radius:9px;color:#c3d2e5;padding:10px;font-size:12px;font-family:ui-monospace,Consolas,monospace;line-height:1.55;resize:vertical}'
+    +'.apc-invnote{color:#7f8fa6;font-size:12px}'
+    +'.apc-ctools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}'
+    +'.apc-pick{display:none;border:1px solid #2a3340;border-radius:10px;background:#0f141b;padding:8px;margin-bottom:7px}'
+    +'.apc-pick.on{display:block}'
+    +'.apc-pickh{display:flex;gap:6px;align-items:center;margin-bottom:6px}'
+    +'.apc-pickh input{flex:1;min-width:0;background:#0b0f14;border:1px solid #2a3340;border-radius:8px;color:#dbe6f3;padding:6px 8px;font-size:12.5px}'
+    +'.apc-pickc{color:#7f8fa6;font-size:11.5px;margin-bottom:5px}'
+    +'.apc-pickl{display:flex;flex-wrap:wrap;gap:4px;max-height:184px;overflow:auto;padding-right:2px}'
+    +'.apc-pk{background:#1a2029;color:#c3d2e5;border:1px solid #2a3340;border-radius:7px;padding:4px 8px;font-size:11.5px;cursor:pointer}'
+    +'.apc-pk:hover{color:#fff;border-color:#3d5875;background:#1f2b3d}'
+    +'.apc-mentions{max-height:112px;overflow:auto}'
+    +'@media(max-width:760px){.apc-wrap{grid-template-columns:1fr}.apc-side{max-height:206px}.apc-main{max-height:none;min-height:0}.apc-msgs{max-height:52vh}.apc-head{flex-direction:column}.apc-headb{width:100%}.apc-headb .btn{flex:1}.apc-invc{padding:12px}}'
+    +'</style>';
+  a.mountedCur=a.cur;
+  return H;
+};
+
+setInterval(function(){
+  try{
+    if(view==='apc'&&APC.auto&&!APC.busy&&document.visibilityState==='visible'&&APC.cur&&!APC.composing){apcLoad();}
+  }catch(e){}
+},6000);
+
+</script>
+</body>
+</html>
